@@ -91,6 +91,11 @@ p { text-wrap: pretty; }
 .coastal-secondary:hover { background: #1e293b; border-color: #67e8f9; }
 main > section:not(#home):not(#tech-stack) { border-top: 1px solid rgb(148 163 184 / .08); }
 main > section h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+/* Keep the desktop opening compact without constraining its content height. */
+@media (min-width: 1024px) {
+  .coastal-hero { min-height: min(660px, 78svh); padding-block: 120px 32px; }
+  .hero-explore { margin-top: 32px; }
+}
 @media (max-width: 639px) {
   .coastal-hero { min-height: auto; padding-block: 144px 40px; }
   .hero-title { font-size: clamp(1.6rem, 8.1vw, 3.25rem); }
