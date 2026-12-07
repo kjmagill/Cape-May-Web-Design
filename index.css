@@ -66,7 +66,8 @@ p { text-wrap: pretty; }
 
 .coastal-hero {
   min-height: min(800px, 92svh);
-  padding-block: 160px 64px;
+  padding-block: 160px 80px;
+  background-image: linear-gradient(180deg, var(--color-slate-900) 0%, #1b293e 58%, var(--color-slate-900) 100%);
 }
 .hero-title { font-size: clamp(2rem, 6.2vw, 5.5rem); line-height: 1.08; }
 .hero-eyebrow { font-size: 11px; letter-spacing: .2em; margin-bottom: 24px; }
@@ -76,7 +77,6 @@ p { text-wrap: pretty; }
   top: 50%; left: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(ellipse, rgb(14 165 233 / .09), transparent 65%);
 }
-.hero-explore { margin-top: 64px; }
 .coastal-button {
   color: #071321 !important;
   background: linear-gradient(110deg, #67e8f9, #38bdf8 60%, #60a5fa) !important;
@@ -90,17 +90,17 @@ p { text-wrap: pretty; }
 .coastal-secondary { color: #e2e8f0; border: 1px solid #475569; background: rgb(15 23 42 / .4); transition: border-color .2s, background-color .2s; }
 .coastal-secondary:hover { background: #1e293b; border-color: #67e8f9; }
 main > section:not(#home):not(#tech-stack) { border-top: 1px solid rgb(148 163 184 / .08); }
+main > section#home + section#services { border-top: 0; }
 main > section h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
-/* Keep the desktop opening compact without constraining its content height. */
+/* Content-led spacing balances the headline with breathing room below navigation. */
 @media (min-width: 1024px) {
-  .coastal-hero { min-height: min(660px, 78svh); padding-block: 120px 32px; }
-  .hero-explore { margin-top: 32px; }
+  .coastal-hero { min-height: auto; padding-block: clamp(160px, 11vw, 184px) 112px; }
+  .hero-title { font-size: clamp(3.5rem, 5.6vw, 5rem); }
 }
 @media (max-width: 639px) {
   .coastal-hero { min-height: auto; padding-block: 144px 40px; }
   .hero-title { font-size: clamp(1.6rem, 8.1vw, 3.25rem); }
   .hero-eyebrow { font-size: 10px; letter-spacing: .14em; }
-  .hero-explore { margin-top: 40px; }
   input, select, textarea { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
