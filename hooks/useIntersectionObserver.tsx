@@ -13,11 +13,16 @@ export function useIntersectionObserver<T extends Element>(
     const [isIntersecting, setIntersecting] = useState(false);
     const elementRef = useRef<T>(null);
 
-    const { root = null, rootMargin = '0px', threshold = 0.1, triggerOnce = true } = options;
+    const { root = null, rootMargin = '0px 0px 80px 0px', threshold = 0.1, triggerOnce = true } = options;
 
     useEffect(() => {
         const element = elementRef.current;
         if (!element) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+            setIntersecting(true);
+            return;
+        }
 
         try {
             const observer = new IntersectionObserver(
@@ -34,7 +39,7 @@ export function useIntersectionObserver<T extends Element>(
                 {
                     root,
                     rootMargin,
-                    threshold,
+                    threshold: Math.min(...(Array.isArray(threshold) ? threshold : [threshold]), window.innerHeight * 0.1 / Math.max(element.getBoundingClientRect().height, 1)),
                 }
             );
 
@@ -42,11 +47,11 @@ export function useIntersectionObserver<T extends Element>(
 
             return () => {
                 if (element) {
-                    observer.unobserve(element);
+                    observer.disconnect();
                 }
             };
         } catch (error) {
-            console.error('IntersectionObserver initialization failed:', error);
+            setIntersecting(true);
         }
     }, [elementRef, root, rootMargin, JSON.stringify(threshold), triggerOnce]);
 

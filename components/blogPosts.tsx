@@ -61,7 +61,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['SEO', 'Branding', 'Marketing'],
     readingTime: '7 min read',
     content: [
-      "For a modern small business, your online presence is your virtual storefront. It is often the very first touchpoint a prospective client has with your brand. Building a powerful, cohesive presence is no longer optional—it is the defining factor between rapid growth and stagnation.",
+      "For a modern small business, your online presence is your virtual storefront. It is often the very first touchpoint a prospective client has with your brand. Building a powerful, cohesive presence is no longer optional. It is the defining factor between rapid growth and stagnation.",
       "The foundation of your online presence is a bespoke, professional website. Avoid cookie-cutter templates that load slowly and fail to capture your unique brand identity. Your website should be fast, aesthetically aligned with your brand, and engineered for high conversions. Clear call-to-actions, direct contact forms, and visible phone numbers are essential.",
       "Beyond your website, social media channels act as vital touchpoints. You don't need to be active on every platform. Instead, identify where your target demographic spends their time. If you run a local Cape May hospitality business, Instagram and Facebook are excellent visual channels. For professional business-to-business services, LinkedIn is unmatched.",
       "Consistency is key. Whether posting on social media, updating your blog, or sending email newsletters, keep your tone, colors, and branding unified. A disjointed online footprint breeds skepticism, whereas a polished, consistent presentation builds trust and credibility before a customer even initiates contact.",

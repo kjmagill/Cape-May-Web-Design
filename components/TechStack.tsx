@@ -105,7 +105,7 @@ const TechStack: React.FC = () => {
 
             <div className="container mx-auto px-6 max-w-7xl relative z-10">
                 <div 
-                    className={`flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 transition-all duration-1000 ease-out ${
+                    className={`flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 transition-all duration-500 ease-out ${
                         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                     }`}
                 >
@@ -122,7 +122,7 @@ const TechStack: React.FC = () => {
                             <div 
                                 key={index} 
                                 className="group flex items-center gap-2.5 transition-all duration-300"
-                                title={`${tech.name} — ${tech.description}`}
+                                title={`${tech.name}: ${tech.description}`}
                             >
                                 <div 
                                     className="text-slate-500 hover:text-cyan-400 transition-all duration-300 ease-in-out transform scale-95 group-hover:scale-105 flex items-center justify-center"

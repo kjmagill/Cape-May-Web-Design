@@ -31,12 +31,12 @@ const SERVICES_DATA = [
 ];
 
 const ServiceCard: React.FC<{ icon: React.ReactNode; title: string; description: string; indexVal: number }> = ({ icon, title, description, indexVal }) => (
-    <div className="group bg-slate-800/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl border border-slate-700/50 lg:hover:border-cyan-500/50 transition-all duration-500 transform lg:hover:-translate-y-2 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10 flex flex-col h-full relative overflow-hidden">
+    <div className="group bg-slate-800/50 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-xl border border-slate-700/50 lg:hover:border-cyan-500/50 transition-all duration-500 transform lg:hover:-translate-y-1 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10 flex flex-col h-full relative overflow-hidden">
         <div className="mb-6 text-cyan-400 transition-transform duration-500 lg:group-hover:scale-110 lg:group-hover:rotate-3">
             {icon}
         </div>
         <h3 className="text-2xl font-black text-white mb-4 tracking-tight transition-colors duration-300 lg:group-hover:text-cyan-400">{title}</h3>
-        <p className="text-slate-400 leading-relaxed text-lg">{description}</p>
+        <p className="text-slate-300 leading-relaxed text-base">{description}</p>
     </div>
 );
 
@@ -109,13 +109,13 @@ const Services: React.FC = () => {
         <section 
             id="services" 
             ref={sectionRef}
-            className="py-24 md:py-32 bg-slate-900"
+            className="py-16 md:py-24 bg-slate-900"
             aria-labelledby="services-heading"
         >
             <div className="container mx-auto px-6 max-w-7xl">
                 <div 
-                    className={`text-center mb-20 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     {/* 3. Pre-header accent framing matching the logo's custom line elements */}
@@ -127,16 +127,16 @@ const Services: React.FC = () => {
                         <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-cyan-500"></span>
                     </div>
                     <h2 id="services-heading" className="text-4xl sm:text-5xl font-black text-white italic tracking-tight">Our Professional Services</h2>
-                    <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">From modern web designs to intelligent AI-driven automations, we build the digital leverage your South Jersey business needs to win.</p>
+                    <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">From custom websites to useful automations, we help your business look its best and work more efficiently.</p>
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
                     {servicesData.map((service, index) => (
                          <div
                             key={index}
                             className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                             }`}
-                            style={{ transitionDelay: `${150 + index * 100}ms` }}
+                            style={{ transitionDelay: `${index * 45}ms` }}
                         >
                             <ServiceCard {...service} indexVal={index + 1} />
                         </div>

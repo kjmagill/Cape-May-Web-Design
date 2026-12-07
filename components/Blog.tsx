@@ -52,13 +52,13 @@ const Blog: React.FC = () => {
         <section 
             id="blog" 
             ref={sectionRef}
-            className="py-24 md:py-32 bg-slate-900"
+            className="py-16 md:py-24 bg-slate-900"
             aria-labelledby="blog-heading"
         >
             <div className="container mx-auto px-6 max-w-7xl">
                 <div 
-                    className={`text-center mb-20 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     {/* 3. Pre-header accent framing matching the logo's custom line elements */}
@@ -77,9 +77,9 @@ const Blog: React.FC = () => {
                          <div
                             key={index}
                             className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                             }`}
-                            style={{ transitionDelay: `${150 + index * 100}ms` }}
+                            style={{ transitionDelay: `${index * 45}ms` }}
                         >
                             <BlogCard post={post} />
                         </div>

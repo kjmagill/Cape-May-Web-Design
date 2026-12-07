@@ -2,7 +2,7 @@ import React from 'react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 
 const TestimonialCard: React.FC<{ quote: string; name: string; company: string }> = ({ quote, name, company }) => (
-    <figure className="bg-slate-800/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl border border-slate-700/50 flex flex-col h-full transition-all duration-500 transform lg:hover:-translate-y-2 lg:hover:border-cyan-500/50 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10">
+    <figure className="bg-slate-800/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl border border-slate-700/50 flex flex-col h-full transition-all duration-500 transform lg:hover:-translate-y-1 lg:hover:border-cyan-500/50 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10">
         <blockquote className="text-slate-300 italic mb-8 flex-grow text-lg leading-relaxed">
             <p>"{quote}"</p>
         </blockquote>
@@ -43,13 +43,13 @@ const Testimonials: React.FC = () => {
         <section 
             id="testimonials" 
             ref={sectionRef}
-            className="py-24 md:py-32 bg-slate-900"
+            className="py-16 md:py-24 bg-slate-900"
             aria-labelledby="testimonials-heading"
         >
             <div className="container mx-auto px-6 max-w-7xl">
                 <div 
-                    className={`text-center mb-20 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     {/* 3. Pre-header accent framing matching the logo's custom line elements */}
@@ -68,9 +68,9 @@ const Testimonials: React.FC = () => {
                         <div
                             key={index}
                             className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                             }`}
-                            style={{ transitionDelay: `${150 + index * 100}ms` }}
+                            style={{ transitionDelay: `${index * 45}ms` }}
                         >
                             <TestimonialCard {...testimonial} />
                         </div>

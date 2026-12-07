@@ -13,7 +13,8 @@ const ScrollToTopButton: React.FC = () => {
     };
 
     useEffect(() => {
-        window.addEventListener('scroll', toggleVisibility);
+        toggleVisibility();
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
 
         return () => {
             window.removeEventListener('scroll', toggleVisibility);
@@ -23,13 +24,15 @@ const ScrollToTopButton: React.FC = () => {
     const scrollToTop = () => {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
     };
 
     return (
         <button
             onClick={scrollToTop}
+            tabIndex={isVisible ? 0 : -1}
+            aria-hidden={!isVisible}
             className={`
                 fixed bottom-6 right-6 z-50
                 w-12 h-12 rounded-full

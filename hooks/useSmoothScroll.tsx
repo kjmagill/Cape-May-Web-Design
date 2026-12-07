@@ -1,77 +1,27 @@
 import { useEffect } from 'react';
 
-// Easing function for a smoother scroll effect (ease-in-out quadratic)
-const easeInOutQuad = (t: number, b: number, c: number, d: number): number => {
-  t /= d / 2;
-  if (t < 1) return c / 2 * t * t + b;
-  t--;
-  return -c / 2 * (t * (t - 2) - 1) + b;
-};
-
-const smoothScrollTo = (targetId: string, duration: number = 800) => {
-  const targetElement = document.getElementById(targetId);
-  if (!targetElement) return;
-  
-  // Get the top position of the target element relative to the document,
-  // accounting for any existing scroll offset.
-  const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-  const startPosition = window.scrollY;
-  const distance = targetPosition - startPosition;
-  let startTime: number | null = null;
-
-  const animation = (currentTime: number) => {
-    if (startTime === null) startTime = currentTime;
-    const timeElapsed = currentTime - startTime;
-    const run = easeInOutQuad(timeElapsed, startPosition, distance, duration);
-    window.scrollTo(0, run);
-    if (timeElapsed < duration) {
-      requestAnimationFrame(animation);
-    }
-  };
-
-  requestAnimationFrame(animation);
-};
-
 export const useSmoothScroll = () => {
   useEffect(() => {
     const handleLinkClick = (event: MouseEvent) => {
-      // Ensure the event target is an element, then check if it's an anchor or inside one
-      const anchorTarget = (event.target as Element).closest('a');
-      
-      if (
-        anchorTarget &&
-        anchorTarget.hash && // Check for a hash (e.g., #services)
-        anchorTarget.pathname === window.location.pathname // Ensure it's a link on the current page
-      ) {
-        const targetId = anchorTarget.hash.substring(1);
-        const targetElement = document.getElementById(targetId);
-
-        if (targetElement) {
-          event.preventDefault(); // Prevent the default browser jump
-          smoothScrollTo(targetId);
-          
-          // Optional: Update the URL hash in the address bar without causing a jump.
-          // This provides a better user experience and allows for link sharing.
-          try {
-            if (window.history && window.history.pushState) {
-              window.history.pushState(null, '', anchorTarget.hash);
-            } else {
-              // Fallback for older browsers
-              window.location.hash = anchorTarget.hash;
-            }
-          } catch (e) {
-            console.warn("Failed to update URL hash due to iframe sandbox restrictions:", e);
-          }
-        }
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest('a') : null;
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download') || !anchor.hash || anchor.origin !== location.origin || anchor.pathname !== location.pathname || anchor.search !== location.search) return;
+      let id: string;
+      try { id = decodeURIComponent(anchor.hash.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
+      const hadTabIndex = target.hasAttribute('tabindex');
+      if (!hadTabIndex) {
+        target.setAttribute('tabindex', '-1');
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
       }
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+      window.dispatchEvent(new Event('hashchange'));
     };
-
-    // Add a single global event listener to the document
     document.addEventListener('click', handleLinkClick);
-
-    // Clean up the event listener when the component unmounts
-    return () => {
-      document.removeEventListener('click', handleLinkClick);
-    };
-  }, []); // Empty dependency array means this effect runs only once
+    return () => document.removeEventListener('click', handleLinkClick);
+  }, []);
 };

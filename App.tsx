@@ -68,10 +68,10 @@ const LandingPage: React.FC = () => {
       <Header />
       <main id="main-content">
         <Hero />
-        <TechStack />
         <Services />
         <WhyChooseUs />
         <Portfolio />
+        <TechStack />
         <Process />
         <Testimonials />
         <FAQ />
@@ -90,15 +90,6 @@ const App: React.FC<{ pathname?: string }> = ({ pathname }) => {
   useWebVitals();
   
   useEffect(() => {
-    // FIX FOR MOBILE VIEWPORT HEIGHT: This prevents the "bounce" on scroll
-    // by setting a stable height value that doesn't change when the browser
-    // UI (like the address bar) hides or shows.
-    const handleResize = () => {
-      document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
-    };
-    window.addEventListener('resize', handleResize);
-    handleResize(); // Set initial height
-
     const setFavicon = () => {
       try {
         const faviconUrl = '/img/logos/cmwd_logo.png';
@@ -123,8 +114,7 @@ const App: React.FC<{ pathname?: string }> = ({ pathname }) => {
     updatePropertyMetaTag('og:site_name', 'Cape May Web Design');
     updateMetaTag('twitter:site_name', 'Cape May Web Design');
 
-    // Cleanup resize listener on component unmount
-    return () => window.removeEventListener('resize', handleResize);
+
   }, []);
 
   const path = (pathname ?? window.location.pathname).replace(/\/$/, "");

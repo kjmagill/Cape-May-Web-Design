@@ -69,7 +69,7 @@ const Process: React.FC = () => {
         <section 
             id="process" 
             ref={sectionRef}
-            className="relative py-24 md:py-32 bg-slate-800 overflow-hidden border-t border-slate-700/30"
+            className="relative py-16 md:py-24 bg-slate-800 overflow-hidden border-t border-slate-700/30"
             aria-labelledby="process-heading"
         >
             <div className="absolute inset-y-0 w-full h-full bg-grid-pattern-20 [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
@@ -77,8 +77,8 @@ const Process: React.FC = () => {
                 
                 {/* Header Section */}
                 <div 
-                    className={`text-center mb-20 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     <div className="flex items-center justify-center gap-3.5 mb-4">
@@ -102,7 +102,7 @@ const Process: React.FC = () => {
                         <div
                             key={index}
                             className={`transition-all duration-700 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                             }`}
                             style={{ transitionDelay: `${150 + index * 120}ms` }}
                         >

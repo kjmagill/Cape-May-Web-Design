@@ -1,26 +1,22 @@
 import React from 'react';
 import { BlogPost } from './blogPosts';
 import { UserIcon, ArrowRightIcon, ClockIcon } from './icons';
-import { useImageLoader } from '../hooks/useImageLoader';
 
 const BlogCard: React.FC<{ post: BlogPost }> = ({ post }) => {
-    const isLoading = useImageLoader(post.imageUrl);
+
 
     return (
-        <div className="group bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-700/50 h-full flex flex-col overflow-hidden transition-all duration-500 transform lg:hover:-translate-y-2 lg:hover:border-cyan-500/50 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10">
+        <div className="group bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-700/50 h-full flex flex-col overflow-hidden transition-all duration-500 transform lg:hover:-translate-y-1 lg:hover:border-cyan-500/50 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10">
             <a href={post.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden aspect-[16/9] relative bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800">
-                {isLoading && (
-                    <div className="absolute inset-0 bg-slate-700 animate-pulse"></div>
-                )}
                 <img 
                     src={post.imageUrl} 
                     alt={post.title}
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full object-cover transform lg:group-hover:scale-105 transition-all duration-700 ${isLoading ? 'opacity-0' : 'opacity-100'} filter brightness-[0.85] saturate-[0.8] lg:group-hover:filter-none`}
+                    className={`w-full h-full object-cover transform lg:group-hover:scale-105 transition-all duration-700  `}
                 />
             </a>
-            <div className="p-8 flex flex-col flex-grow">
+            <div className="p-6 md:p-8 flex flex-col flex-grow">
                 <div className="mb-6 text-xs font-bold uppercase tracking-widest text-cyan-400/80 flex flex-wrap items-center gap-x-6 gap-y-2">
                     <div className="flex items-center space-x-2">
                         <UserIcon className="w-4 h-4" />

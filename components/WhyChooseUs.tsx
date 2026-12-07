@@ -3,7 +3,7 @@ import { InterlockingCirclesIcon, MapPinIcon, ChartTrendingUpIcon, UserIcon, Inf
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 
 const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
-    <div className="group bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl shadow-xl border border-slate-700/50 text-center transition-all duration-500 transform lg:hover:-translate-y-2 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10 flex flex-col h-full">
+    <div className="group bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl shadow-xl border border-slate-700/50 text-center transition-all duration-500 transform lg:hover:-translate-y-1 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10 flex flex-col h-full">
         <div className="mx-auto mb-8 text-cyan-400 w-20 h-20 flex items-center justify-center rounded-2xl bg-slate-800/80 border border-slate-700 transition-all duration-500 lg:group-hover:scale-110 lg:group-hover:rotate-3 lg:group-hover:border-cyan-500/50 flex-shrink-0 shadow-inner">
             {icon}
         </div>
@@ -37,14 +37,14 @@ const WhyChooseUs: React.FC = () => {
         <section
             id="why-us"
             ref={sectionRef}
-            className="relative py-24 md:py-32 bg-slate-800 overflow-hidden"
+            className="relative py-16 md:py-24 bg-slate-800 overflow-hidden"
             aria-labelledby="why-us-heading"
         >
              <div className="absolute inset-y-0 w-full h-full bg-grid-pattern-20 [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
             <div className="container mx-auto px-6 relative max-w-7xl">
                 <div 
-                    className={`text-center mb-20 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     {/* 3. Pre-header accent framing matching the logo's custom line elements */}
@@ -63,9 +63,9 @@ const WhyChooseUs: React.FC = () => {
                         <div
                             key={index}
                             className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                             }`}
-                            style={{ transitionDelay: `${150 + index * 100}ms` }}
+                            style={{ transitionDelay: `${index * 45}ms` }}
                         >
                             <FeatureCard {...feature} />
                         </div>
@@ -74,8 +74,8 @@ const WhyChooseUs: React.FC = () => {
 
                 {/* Modern AI & Automation Tech Stack / Capability Panel */}
                 <div 
-                    className={`mt-24 bg-slate-900/40 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-slate-700/50 relative overflow-hidden transition-all duration-1000 ease-out shadow-[0_0_50px_rgba(6,182,212,0.05)] hover:shadow-[0_0_60px_rgba(6,182,212,0.12)] ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                    className={`mt-24 bg-slate-900/40 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-slate-700/50 relative overflow-hidden transition-all duration-500 ease-out shadow-[0_0_50px_rgba(6,182,212,0.05)] hover:shadow-[0_0_60px_rgba(6,182,212,0.12)] ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                     style={{ transitionDelay: '500ms' }}
                 >

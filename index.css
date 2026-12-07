@@ -11,19 +11,6 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Accessibility: Skip to Content */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -52,4 +39,65 @@ html, body {
 /* Premium micro-shadow to ensure perfect contrast/legibility of light text on light gradients */
 .text-shadow-cta {
   text-shadow: 0 1.5px 3px rgba(15, 23, 42, 0.6), 0 0 8px rgba(15, 23, 42, 0.35);
+}
+
+/* Shared coastal foundations keep every page in the same visual system. */
+:root {
+  color-scheme: dark;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scroll-padding-top: 96px; }
+body { margin: 0; }
+::selection { background: #22d3ee; color: #0f172a; }
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 5px;
+}
+button, a { touch-action: manipulation; }
+button:not(:disabled), select { cursor: pointer; }
+:where(main, section, #contact-form)[tabindex="-1"]:focus { outline: none; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.coastal-hero {
+  min-height: min(800px, 92svh);
+  padding-block: 160px 64px;
+}
+.hero-title { font-size: clamp(2rem, 6.2vw, 5.5rem); line-height: 1.08; }
+.hero-eyebrow { font-size: 11px; letter-spacing: .2em; margin-bottom: 24px; }
+.hero-glow {
+  width: min(900px, 130vw);
+  height: 600px;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgb(14 165 233 / .09), transparent 65%);
+}
+.hero-explore { margin-top: 64px; }
+.coastal-button {
+  color: #071321 !important;
+  background: linear-gradient(110deg, #67e8f9, #38bdf8 60%, #60a5fa) !important;
+  text-shadow: none;
+  box-shadow: 0 4px 18px rgb(14 165 233 / .12);
+  transition: background-color .2s, box-shadow .2s, transform .2s;
+}
+.coastal-button :where(span, svg) { color: inherit !important; }
+.coastal-button > span.absolute { display: none; }
+.coastal-button:hover { box-shadow: 0 6px 24px rgb(14 165 233 / .22); }
+.coastal-secondary { color: #e2e8f0; border: 1px solid #475569; background: rgb(15 23 42 / .4); transition: border-color .2s, background-color .2s; }
+.coastal-secondary:hover { background: #1e293b; border-color: #67e8f9; }
+main > section:not(#home):not(#tech-stack) { border-top: 1px solid rgb(148 163 184 / .08); }
+main > section h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+@media (max-width: 639px) {
+  .coastal-hero { min-height: auto; padding-block: 144px 40px; }
+  .hero-title { font-size: clamp(1.6rem, 8.1vw, 3.25rem); }
+  .hero-eyebrow { font-size: 10px; letter-spacing: .14em; }
+  .hero-explore { margin-top: 40px; }
+  input, select, textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coastal-button, .coastal-secondary { transform: none !important; }
 }

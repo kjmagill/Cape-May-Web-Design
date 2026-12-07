@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
     Search, 
     X, 
@@ -82,7 +81,7 @@ const FAQ: React.FC = () => {
         },
         {
             question: "Who actually owns the website once the project is finished?",
-            answer: "You do—100%. Unlike typical agencies that lock you into proprietary platforms or hold your domain and files hostage, we believe in complete client ownership. Once your final payment is processed, you own every line of custom code, all graphics, copywriting, and media assets. We build on open web standards so you have absolute freedom.",
+            answer: "You do, 100%. Unlike typical agencies that lock you into proprietary platforms or hold your domain and files hostage, we believe in complete client ownership. Once your final payment is processed, you own every line of custom code, all graphics, copywriting, and media assets. We build on open web standards so you have absolute freedom.",
             category: 'ownership'
         },
         {
@@ -139,7 +138,7 @@ const FAQ: React.FC = () => {
         <section 
             id="faq" 
             ref={sectionRef}
-            className="py-24 md:py-32 bg-slate-800 border-y border-slate-700/30 overflow-hidden"
+            className="py-16 md:py-24 bg-slate-800 border-y border-slate-700/30 overflow-hidden"
             aria-labelledby="faq-heading"
         >
             {/* FAQ JSON-LD Schema Markup */}
@@ -152,9 +151,9 @@ const FAQ: React.FC = () => {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.03)_0%,transparent_60%)] pointer-events-none" />
 
                 {/* FAQ Header */}
-                <div 
-                    className={`text-center mb-16 transition-all duration-1000 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                <div
+                    className={`text-center mb-16 transition-all duration-500 ease-out ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                 >
                     <div className="flex items-center justify-center gap-3.5 mb-4">
@@ -173,9 +172,9 @@ const FAQ: React.FC = () => {
                 </div>
 
                 {/* Interactive Filtering Controls */}
-                <div 
-                    className={`transition-all duration-1000 ease-out delay-100 ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                <div
+                    className={`transition-all duration-500 ease-out delay-100 ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                     }`}
                 >
                     {/* Live Search Input */}
@@ -184,7 +183,8 @@ const FAQ: React.FC = () => {
                             <Search className="h-5 w-5 text-slate-400 group-focus-within:text-cyan-400 transition-colors" />
                         </div>
                         <input
-                            type="text"
+                            type="search"
+                            aria-label="Search frequently asked questions"
                             placeholder="Search FAQ (e.g. SEO, hosting, e-commerce...)"
                             value={searchQuery}
                             onChange={(e) => {
@@ -212,6 +212,7 @@ const FAQ: React.FC = () => {
                             return (
                                 <button
                                     key={cat.id}
+                                    aria-pressed={isActive}
                                     onClick={() => {
                                         setSelectedCategory(cat.id);
                                         setOpenIndex(null); // Close accordion on tab switch
@@ -219,10 +220,8 @@ const FAQ: React.FC = () => {
                                     className="relative flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-tight transition-all cursor-pointer select-none"
                                 >
                                     {isActive && (
-                                        <motion.span
-                                            layoutId="activeCategory"
+                                        <span
                                             className="absolute inset-0 bg-cyan-500/10 border border-cyan-500/30 rounded-full"
-                                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
                                         />
                                     )}
                                     <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
@@ -236,22 +235,17 @@ const FAQ: React.FC = () => {
                 </div>
 
                 {/* FAQ Items Accordion list */}
-                <div 
-                    className={`space-y-4 transition-all duration-1000 ease-out delay-200 ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                <div
+                    className={`space-y-4 transition-all duration-500 ease-out delay-200 ${
+                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
                     }`}
                 >
-                    <AnimatePresence mode="popLayout">
+                    <>
                         {filteredFaq.map((item, index) => {
                             const isOpen = openIndex === index;
                             const feedback = helpfulStates[item.question];
                             return (
-                                <motion.div 
-                                    layout="position"
-                                    initial={{ opacity: 0, y: 12 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, scale: 0.98 }}
-                                    transition={{ duration: 0.3 }}
+                                <div
                                     key={item.question}
                                     className={`bg-slate-900/30 lg:hover:bg-slate-900/50 border rounded-2xl transition-all duration-300 overflow-hidden relative ${
                                         isOpen 
@@ -268,6 +262,8 @@ const FAQ: React.FC = () => {
                                         <button
                                             type="button"
                                             aria-expanded={isOpen}
+                                            aria-controls={`faq-answer-${index}`}
+                                            id={`faq-question-${index}`}
                                             onClick={() => handleToggle(index)}
                                             className="w-full text-left px-6 py-5 flex items-start gap-4 font-bold text-base sm:text-lg text-white lg:hover:text-cyan-400 transition-colors duration-200 outline-none rounded-2xl cursor-pointer select-none"
                                         >
@@ -290,14 +286,13 @@ const FAQ: React.FC = () => {
                                         </button>
                                     </h3>
                                     
-                                    <AnimatePresence initial={false}>
+                                    <>
                                         {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: "auto", opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                transition={{ duration: 0.3, ease: "easeInOut" }}
-                                                className="overflow-hidden"
+                                            <div
+                                                id={`faq-answer-${index}`}
+                                                role="region"
+                                                aria-labelledby={`faq-question-${index}`}
+                                                className="faq-answer overflow-hidden"
                                             >
                                                 <div className="pb-6 pl-12 sm:pl-16 pr-6 text-slate-300/90 text-sm sm:text-base leading-relaxed border-t border-slate-800/10 pt-4">
                                                     <p>{item.answer}</p>
@@ -307,14 +302,12 @@ const FAQ: React.FC = () => {
                                                         <span className="text-xs text-slate-500 font-mono">Was this answer helpful?</span>
                                                         <div className="flex items-center gap-2">
                                                             {feedback ? (
-                                                                <motion.div 
-                                                                    initial={{ opacity: 0, scale: 0.9 }}
-                                                                    animate={{ opacity: 1, scale: 1 }}
+                                                                <div
                                                                     className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium font-mono"
                                                                 >
                                                                     <Check className="w-3.5 h-3.5" />
                                                                     <span>Thanks for the feedback!</span>
-                                                                </motion.div>
+                                                                </div>
                                                             ) : (
                                                                 <>
                                                                     <button
@@ -336,19 +329,17 @@ const FAQ: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </motion.div>
+                                            </div>
                                         )}
-                                    </AnimatePresence>
-                                </motion.div>
+                                    </>
+                                </div>
                             );
                         })}
-                    </AnimatePresence>
+                    </>
 
                     {/* No Search Matches Found */}
                     {filteredFaq.length === 0 && (
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
+                        <div
                             className="text-center py-16 px-6 border border-dashed border-slate-800/80 rounded-2xl bg-slate-900/10"
                         >
                             <HelpCircle className="w-10 h-10 text-cyan-500/50 mx-auto mb-3" />
@@ -365,15 +356,12 @@ const FAQ: React.FC = () => {
                             >
                                 Reset Search Filters
                             </button>
-                        </motion.div>
+                        </div>
                     )}
                 </div>
 
                 {/* Callout Section Banner */}
-                <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.4, duration: 0.6 }}
+                <div
                     className="mt-16 bg-gradient-to-r from-slate-950 to-slate-900 border border-slate-850 rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden shadow-2xl"
                 >
                     {/* Decorative blur elements */}
@@ -394,7 +382,7 @@ const FAQ: React.FC = () => {
                         <span className="relative z-10">Get in Touch Directly</span>
                         <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </a>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

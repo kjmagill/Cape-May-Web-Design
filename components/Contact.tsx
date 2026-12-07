@@ -1,5 +1,4 @@
 import React, { useState, useCallback } from 'react';
-import { motion } from 'motion/react';
 import { SpinnerIcon, ArrowRightIcon, UserIcon, EnvelopeIcon, AnimatedCheckCircleIcon, MapPinIcon, PhoneIcon, ClipboardDocumentListIcon, ChevronDownIcon, ClipboardIcon, CheckIcon } from './icons';
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwUfQ1gDlEQSBKLRohNoVfV3zlRVR8m6aECn-WRQyQFKAc20MhLsXiwHzCbMYDP0SK/exec';
@@ -24,73 +23,6 @@ type ErrorState = Partial<FormState>;
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
-// Framer Motion Variants for scroll animation triggers
-const headerVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.8,
-            ease: [0.16, 1, 0.3, 1] // Custom easeOutExpose
-        }
-    }
-};
-
-const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.8,
-            ease: [0.16, 1, 0.3, 1],
-            staggerChildren: 0.12,
-            delayChildren: 0.15
-        }
-    }
-};
-
-const leftColumnVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: {
-            type: "spring",
-            stiffness: 60,
-            damping: 15,
-            duration: 0.8
-        }
-    }
-};
-
-const rightColumnVariants = {
-    hidden: { opacity: 0, x: 30 },
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: {
-            type: "spring",
-            stiffness: 60,
-            damping: 15,
-            duration: 0.8
-        }
-    }
-};
-
-const contactItemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.5,
-            ease: "easeOut"
-        }
-    }
-};
-
 const Contact: React.FC = () => {
     const initialFormState: FormState = { name: '', email: '', phone: '', service: '', message: '' };
     const initialTouchState: TouchState = { name: false, email: false, phone: false, service: false, message: false };
@@ -101,11 +33,7 @@ const Contact: React.FC = () => {
     const [formStatus, setFormStatus] = useState<FormStatus>('idle');
     const [copied, setCopied] = useState(false);
 
-    const handleCopy = async (event?: React.MouseEvent<HTMLButtonElement>) => {
-        const button = event?.currentTarget;
-        if (button) {
-            button.blur();
-        }
+    const handleCopy = async () => {
         try {
             await navigator.clipboard.writeText('capemaywebdesign@gmail.com');
             setCopied(true);
@@ -285,7 +213,8 @@ const Contact: React.FC = () => {
                             onBlur: handleBlur,
                             'aria-invalid': !!hasError,
                             'aria-describedby': hasError ? errorId : undefined,
-                            'aria-required': 'true',
+                            'aria-required': id !== 'phone',
+                            autoComplete: id === 'name' ? 'name' : id === 'email' ? 'email' : id === 'phone' ? 'tel' : undefined,
                             placeholder: ' ',
                             rows: isTextArea ? 5 : undefined,
                             className: `${commonInputClasses} ${statefulInputClasses} pr-4`
@@ -318,16 +247,12 @@ const Contact: React.FC = () => {
     return (
         <section 
             id="contact" 
-            className="py-24 md:py-32 bg-slate-800"
+            className="py-16 md:py-24 bg-slate-800"
             aria-labelledby="contact-heading"
         >
             <div className="container mx-auto px-6 max-w-7xl">
-                <motion.div 
-                    className="text-center mb-20"
-                    variants={headerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
+                <div
+                    className="text-center mb-10 md:mb-14"
                 >
                     <div className="flex items-center justify-center gap-3.5 mb-4">
                         <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-cyan-500"></span>
@@ -340,31 +265,27 @@ const Contact: React.FC = () => {
                     <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">
                         Tell us about your project. We'll provide a free, no-obligation quote and a clear strategy to help you achieve your goals online.
                     </p>
-                </motion.div>
+                </div>
 
-                <motion.div 
+                <div
                     className="max-w-5xl mx-auto bg-slate-900 rounded-2xl shadow-2xl p-6 sm:p-10 md:p-16 border border-slate-700/50"
-                    variants={cardVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
                 >
                     <div className="grid md:grid-cols-2 md:gap-x-12">
                         {/* Left Column: Contact Info */}
-                        <motion.div className="mb-12 md:mb-0" variants={leftColumnVariants}>
+                        <div className="mb-12 md:mb-0">
                             <h3 className="text-2xl font-bold text-white mb-3">Contact Information</h3>
                             <p className="text-slate-400 mb-8">
                                 We're here to help. Reach out to us anytime and we'll happily answer your questions.
                             </p>
                             <ul className="space-y-6">
-                                <motion.li className="flex items-start space-x-4" variants={contactItemVariants}>
+                                <li className="flex items-start space-x-4">
                                     <div className="mt-1 flex-shrink-0"><PhoneIcon className="w-5 h-5 text-cyan-400"/></div>
                                     <div>
                                         <span className="text-white font-semibold">Phone</span><br/>
                                         <a href="tel:6093006464" className="text-slate-300 hover:text-cyan-400 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 rounded-sm">(609) 300-6464</a>
                                     </div>
-                                </motion.li>
-                                <motion.li className="flex items-start space-x-4" variants={contactItemVariants}>
+                                </li>
+                                <li className="flex items-start space-x-4">
                                     <div className="mt-1 flex-shrink-0"><EnvelopeIcon className="w-5 h-5 text-cyan-400"/></div>
                                     <div className="min-w-0 flex-1">
                                         <span className="text-white font-semibold">Email</span><br/>
@@ -398,19 +319,19 @@ const Contact: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                </motion.li>
-                                <motion.li className="flex items-start space-x-4" variants={contactItemVariants}>
+                                </li>
+                                <li className="flex items-start space-x-4">
                                     <div className="mt-1 flex-shrink-0"><MapPinIcon className="w-5 h-5 text-cyan-400"/></div>
                                     <div>
                                         <span className="text-white font-semibold">Service Area</span><br/>
                                         <span className="text-slate-300">Proudly serving Cape May, The Wildwoods, Ocean City, Sea Isle City, Avalon, Stone Harbor, and all of Cape May County.</span>
                                     </div>
-                                </motion.li>
+                                </li>
                             </ul>
-                        </motion.div>
+                        </div>
 
                         {/* Right Column: Form */}
-                        <motion.div id="contact-form" variants={rightColumnVariants}>
+                        <div id="contact-form">
                              {formStatus === 'success' ? (
                                 <div role="status" aria-live="polite" className="text-center h-full flex flex-col justify-center items-center py-10 transition-all duration-300 ease-in-out">
                                     <AnimatedCheckCircleIcon className="w-20 h-20 mx-auto" />
@@ -436,7 +357,7 @@ const Contact: React.FC = () => {
                                     <div className="mt-6">
                                         <button 
                                             type="submit" 
-                                            className="group relative overflow-hidden w-full justify-center flex items-center bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:via-sky-300 hover:to-blue-400 text-white text-shadow-cta font-extrabold py-3.5 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(34,211,238,0.15),_0_0_20px_rgba(34,211,238,0.2)] hover:shadow-[0_4px_16px_rgba(59,130,246,0.2),_0_0_30px_rgba(34,211,238,0.55)] disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-slate-900"
+                                            className="group relative overflow-hidden w-full justify-center flex items-center bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:via-sky-300 hover:to-blue-400 text-white coastal-button font-extrabold py-3.5 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(34,211,238,0.15),_0_0_20px_rgba(34,211,238,0.2)] hover:shadow-[0_4px_16px_rgba(59,130,246,0.2),_0_0_30px_rgba(34,211,238,0.55)] disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-slate-900"
                                             disabled={formStatus === 'submitting'}
                                         >
                                             <span className="absolute inset-0 w-full h-full rounded-full bg-slate-950/15 group-hover:bg-slate-950/5 transition-colors duration-300 pointer-events-none" />
@@ -462,9 +383,9 @@ const Contact: React.FC = () => {
                                     </div>
                                 </form>
                             )}
-                        </motion.div>
+                        </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
