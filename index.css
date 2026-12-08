@@ -158,3 +158,5 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 .hero-feature:hover > span { color: #67e8f9; }
 @media (max-width: 900px) { .hero-feature { width: 34%; top: 8px; } }
 @media (max-width: 600px) { .hero-feature { position: static; width: 100%; margin: 28px 0; } .hero-composition h1 { margin-bottom: 28px; } }
+/* Preserve the entire interface in Vesper's landscape capture. */
+.gallery-project:first-child .gallery-image img { aspect-ratio: 16 / 9; object-fit: contain; }

@@ -2,6 +2,13 @@ import React from 'react';
 import { ArrowRightIcon } from './icons';
 
 const projects = [
+        {
+            imgUrl: '/img/projects/vesper-interface.jpg',
+            webpUrl: undefined,
+            title: 'Vesper Painting',
+            category: 'Residential Painting & Cabinet Refinishing',
+            url: 'https://vesper-painting-v2.vercel.app/'
+        },
         { 
             imgUrl: '/img/projects/backbay.jpg', 
             webpUrl: '/img/projects/backbay.webp',
@@ -58,7 +65,7 @@ const Portfolio: React.FC = () => (
                 {projects.map((project, index) => (
                     <a key={project.url} href={project.url} target="_blank" rel="noopener noreferrer" className="gallery-project" aria-label={`View ${project.title} (opens in a new tab)`}>
                         <div className="gallery-image">
-                            <picture><source srcSet={project.webpUrl} type="image/webp" /><img src={project.imgUrl} alt={`${project.title} project artwork`} width="900" height="600" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></picture>
+                            <picture>{project.webpUrl && <source srcSet={project.webpUrl} type="image/webp" />}<img src={project.imgUrl} alt={`${project.title} project artwork`} width="900" height="600" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></picture>
                             <span className="project-visit" aria-hidden="true"><ArrowRightIcon className="w-6 h-6 -rotate-45" /></span>
                         </div>
                         <div className="gallery-caption"><div><h3>{project.title}</h3><p>{project.category}</p></div><span className="project-number">0{index + 1}</span></div>

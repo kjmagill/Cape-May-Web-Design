@@ -6,9 +6,9 @@ const Hero: React.FC = () => (
         <div className="editorial-shell">
             <div className="editorial-kicker"><span>Cape May roots. South Jersey reach.</span><span>Independent design & development</span></div>
             <div className="hero-composition"><h1 id="hero-heading">More than<br />a website<span className="text-cyan-300">.</span><br /><span className="hero-outline">A growth engine.</span></h1>
-                <a className="hero-feature" href="https://tommagillconstruction.com" target="_blank" rel="noopener noreferrer" aria-label="View Tom Magill Construction (opens in a new tab)">
-                    <img src="/img/projects/tmc.webp" alt="Tom Magill Construction project artwork" width="1400" height="934" fetchPriority="high" />
-                    <span><span>Featured / Tom Magill Construction</span><ArrowRightIcon className="w-4 h-4 -rotate-45" /></span>
+                <a className="hero-feature" href="https://vesper-painting-v2.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Vesper Painting (opens in a new tab)">
+                    <img src="/img/projects/vesper-interface.jpg" alt="Vesper Painting website showing its navigation and exterior painting homepage" width="1280" height="720" fetchPriority="high" />
+                    <span><span>Featured / Vesper Painting</span><ArrowRightIcon className="w-4 h-4 -rotate-45" /></span>
                 </a>
             </div>
             <div className="hero-bottom">

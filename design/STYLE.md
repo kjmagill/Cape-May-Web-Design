@@ -9,3 +9,6 @@ Primary implementation: components/Hero.tsx, Portfolio.tsx, Services.tsx and the
 Reference principles: Duo's typographic confidence and Holographik's work-led presentation. Original composition and existing CMWD assets; no reference code or media copied. Shared style library: Obsidian Vault Manager/Projects/Cape May Web Design/Style Library.
 
 The remaining homepage sections retain existing content and behavior. Future changes should extend the editorial hierarchy rather than restore centered, italic headings and identical cards throughout.
+
+## Featured project
+Vesper Painting is the featured project, linked temporarily to https://vesper-painting-v2.vercel.app/ until its domain is ready. Use actual interface captures, not social promotional graphics. The initial still was captured from the public homepage on 2026-12-07 with its slideshow paused. Replace the URL in Hero and Portfolio when the domain launches. TMC remains a regular portfolio entry.
