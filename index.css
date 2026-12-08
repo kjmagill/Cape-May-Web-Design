@@ -155,11 +155,11 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 /* A large, paired interface presentation replaces the small hero thumbnail. */
 .hero-feature { display: block; margin-top: 64px; }
 .project-presentation { position: relative; padding: 8% 13% 10% 6%; background: transparent; aspect-ratio: 1.48; overflow: hidden; }
-.presentation-browser { position: relative; width: 100%; border-radius: 7px; overflow: hidden; background: #f1f2f3; box-shadow: 0 20px 40px rgb(0 0 0 / .22); border: 1px solid rgb(0 0 0 / .15); }
-.presentation-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #53616b; font-size: 8px; line-height: 1; }
-.presentation-chrome > span:first-child { letter-spacing: 2px; color: #88939b; }
+.presentation-browser { position: relative; width: 100%; border-radius: 7px; overflow: hidden; background: #29313c; box-shadow: 0 20px 40px rgb(0 0 0 / .22); border: 1px solid #526070; }
+.presentation-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #cbd5e1; font-size: 8px; line-height: 1; }
+.presentation-chrome > span:first-child { letter-spacing: 2px; color: #94a3b8; }
 .presentation-browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-.presentation-phone { position: absolute; right: 5%; bottom: 7%; width: 20%; padding: 4px; border: 1px solid #52606a; border-radius: 16px; background: #18222c; box-shadow: 0 16px 32px rgb(0 0 0 / .3); overflow: hidden; }
+.presentation-phone { position: absolute; right: 5%; bottom: 7%; width: 20%; padding: 4px; border: 1px solid #526070; border-radius: 16px; background: #29313c; box-shadow: 0 16px 32px rgb(0 0 0 / .3); overflow: hidden; }
 .presentation-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: contain; border-radius: 11px; }
 .hero-feature .project-presentation { aspect-ratio: 1.85; padding: 4% 16% 6% 7%; }
 .hero-feature .presentation-phone { width: 17%; right: 7%; bottom: 5%; border-radius: 24px; padding: 6px; }
