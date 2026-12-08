@@ -151,12 +151,39 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
  .service-row h3 { font-size: 21px; }
 }
 
-.hero-composition { position: relative; }
-.hero-feature { position: absolute; right: 0; top: 10px; width: 32%; display: block; }
-.hero-feature img { width: 100%; height: auto; }
-.hero-feature > span { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: #a5b7cc; font-size: 10px; letter-spacing: .04em; }
-.hero-feature:hover > span { color: #67e8f9; }
-@media (max-width: 900px) { .hero-feature { width: 34%; top: 8px; } }
-@media (max-width: 600px) { .hero-feature { position: static; width: 100%; margin: 28px 0; } .hero-composition h1 { margin-bottom: 28px; } }
-/* Preserve the entire interface in Vesper's landscape capture. */
-.gallery-project:first-child .gallery-image img { aspect-ratio: 16 / 9; object-fit: contain; }
+
+/* A large, paired interface presentation replaces the small hero thumbnail. */
+.hero-feature { display: block; margin-top: 64px; }
+.project-presentation { position: relative; padding: 8% 13% 10% 6%; background: #26384a; aspect-ratio: 1.48; overflow: hidden; border: 1px solid rgb(255 255 255 / .08); }
+.presentation-vesper { background: #bac1b6; }
+.presentation-backbay { background: #3d514e; }
+.presentation-cantocurb { background: #534a40; }
+.presentation-tmc { background: #bac0c4; }
+.presentation-golden-paver { background: #4c4e46; }
+.presentation-todesko { background: #b8bdcc; }
+.presentation-browser { position: relative; width: 100%; border-radius: 7px; overflow: hidden; background: #f1f2f3; box-shadow: 0 20px 40px rgb(0 0 0 / .22); border: 1px solid rgb(0 0 0 / .15); }
+.presentation-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #53616b; font-size: 8px; line-height: 1; }
+.presentation-chrome > span:first-child { letter-spacing: 2px; color: #88939b; }
+.presentation-browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.presentation-phone { position: absolute; right: 5%; bottom: 7%; width: 20%; padding: 4px; border: 1px solid #52606a; border-radius: 16px; background: #18222c; box-shadow: 0 16px 32px rgb(0 0 0 / .3); overflow: hidden; }
+.presentation-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: contain; border-radius: 11px; }
+.hero-feature .project-presentation { aspect-ratio: 1.85; padding: 4% 16% 6% 7%; }
+.hero-feature .presentation-phone { width: 17%; right: 7%; bottom: 5%; border-radius: 24px; padding: 6px; }
+.hero-feature .presentation-phone img { border-radius: 18px; }
+.hero-feature .presentation-chrome { padding: 12px 16px; font-size: 11px; }
+.feature-caption { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 24px; }
+.feature-caption strong { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.feature-caption > span > span:not(.feature-visit) { display: block; color: #94a3b8; font-size: 13px; margin-top: 7px; }
+.feature-visit { display: flex; gap: 16px; align-items: center; font-size: 14px; color: #67e8f9; }
+.portfolio-secondary { margin-top: 64px; padding-top: 24px; border-top: 1px solid #334155; font-size: 13px; color: #94a3b8; }
+.portfolio-secondary a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) {
+ .hero-feature { margin-top: 40px; }
+ .hero-feature .project-presentation { aspect-ratio: 1.48; padding: 8% 13% 10% 6%; }
+ .hero-feature .presentation-phone { width: 20%; right: 5%; bottom: 7%; padding: 3px; border-radius: 10px; }
+ .hero-feature .presentation-phone img, .presentation-phone img { border-radius: 7px; }
+ .presentation-phone { border-radius: 10px; padding: 3px; }
+ .hero-feature .presentation-chrome, .presentation-chrome { padding: 6px 8px; font-size: 6px; }
+ .feature-caption { align-items: start; flex-direction: column; gap: 16px; }
+ .feature-caption strong { font-size: 22px; }
+}
