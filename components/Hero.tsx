@@ -2,29 +2,24 @@ import React from 'react';
 import { ArrowRightIcon } from './icons';
 
 const Hero: React.FC = () => (
-    <section id="home" aria-labelledby="hero-heading" className="coastal-hero relative flex flex-col items-center justify-center text-center px-6 overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-pattern-40 [mask-image:linear-gradient(to_bottom,white,transparent)]" />
-        <div aria-hidden="true" className="hero-glow absolute pointer-events-none" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto">
-            <p className="hero-eyebrow text-cyan-300 font-medium uppercase">Cape May roots. South Jersey reach.</p>
-            <h1 id="hero-heading" className="hero-title font-black italic tracking-tighter text-white">
-                <span className="block">More Than a Website.</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 pb-2">A Growth Engine.</span>
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mt-6 leading-relaxed">
-                High-impact websites and AI-powered systems built to help South Jersey businesses grow.
-            </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-8 max-w-sm sm:max-w-none mx-auto">
-                <a href="#contact-form" className="coastal-button inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold">
-                    Start Your Project <ArrowRightIcon className="w-4 h-4" />
-                </a>
-                <a href="#portfolio" className="coastal-secondary inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold">
-                    View Our Work
+    <section id="home" aria-labelledby="hero-heading" className="editorial-hero">
+        <div className="editorial-shell">
+            <div className="editorial-kicker"><span>Cape May roots. South Jersey reach.</span><span>Independent design & development</span></div>
+            <div className="hero-composition"><h1 id="hero-heading">More than<br />a website<span className="text-cyan-300">.</span><br /><span className="hero-outline">A growth engine.</span></h1>
+                <a className="hero-feature" href="https://tommagillconstruction.com" target="_blank" rel="noopener noreferrer" aria-label="View Tom Magill Construction (opens in a new tab)">
+                    <img src="/img/projects/tmc.webp" alt="Tom Magill Construction project artwork" width="1400" height="934" fetchPriority="high" />
+                    <span><span>Featured / Tom Magill Construction</span><ArrowRightIcon className="w-4 h-4 -rotate-45" /></span>
                 </a>
             </div>
-            <p className="mt-5 text-sm text-slate-400">Custom design. Local expertise. A direct partnership.</p>
+            <div className="hero-bottom">
+                <p className="hero-note">Built with purpose.<br />Made for your business.</p>
+                <div className="hero-intro">
+                    <p>High-impact websites and AI-powered systems built to help South Jersey businesses grow.</p>
+                    <a href="#contact-form" className="editorial-link">Start your project <ArrowRightIcon className="w-5 h-5" /></a>
+                </div>
+                <a href="#portfolio" className="hero-work-link"><span>Explore selected work</span><span aria-hidden="true">↓</span></a>
+            </div>
         </div>
     </section>
 );
-
 export default Hero;

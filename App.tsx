@@ -68,9 +68,9 @@ const LandingPage: React.FC = () => {
       <Header />
       <main id="main-content">
         <Hero />
+        <Portfolio />
         <Services />
         <WhyChooseUs />
-        <Portfolio />
         <TechStack />
         <Process />
         <Testimonials />
