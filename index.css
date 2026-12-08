@@ -154,13 +154,7 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 
 /* A large, paired interface presentation replaces the small hero thumbnail. */
 .hero-feature { display: block; margin-top: 64px; }
-.project-presentation { position: relative; padding: 8% 13% 10% 6%; background: #26384a; aspect-ratio: 1.48; overflow: hidden; border: 1px solid rgb(255 255 255 / .08); }
-.presentation-vesper { background: #bac1b6; }
-.presentation-backbay { background: #3d514e; }
-.presentation-cantocurb { background: #534a40; }
-.presentation-tmc { background: #bac0c4; }
-.presentation-golden-paver { background: #4c4e46; }
-.presentation-todesko { background: #b8bdcc; }
+.project-presentation { position: relative; padding: 8% 13% 10% 6%; background: transparent; aspect-ratio: 1.48; overflow: hidden; }
 .presentation-browser { position: relative; width: 100%; border-radius: 7px; overflow: hidden; background: #f1f2f3; box-shadow: 0 20px 40px rgb(0 0 0 / .22); border: 1px solid rgb(0 0 0 / .15); }
 .presentation-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #53616b; font-size: 8px; line-height: 1; }
 .presentation-chrome > span:first-child { letter-spacing: 2px; color: #88939b; }

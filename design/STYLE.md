@@ -19,3 +19,5 @@ Featured Vesper now has a full-width desktop and phone presentation below the in
 Capture sources: vesper-painting-v2.vercel.app, backbaybuggies.com (current public branding: Back Bay Rentals), cantocurb.com, tommagillconstruction.com, goldenpaver.com, todeskobookkeeping.com. Vesper remains linked to its temporary deployment. Hornless Horse is a secondary text link only, per user preference. These are static paired captures, not screen recordings.
 
 Verification: build, TypeScript, eight SEO checks, desktop visual review, 390px phone review, 320px overflow check, image loading and clean browser console. No contact submission.
+
+Mockup backdrop preference (2026-12-08): use transparent presentation containers directly on the coastal navy page. No colored mats or outer panel borders. Keep actual website screenshots and device frames opaque. This supersedes the individual background tones above.
