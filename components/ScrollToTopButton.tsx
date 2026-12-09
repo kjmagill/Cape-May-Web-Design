@@ -34,7 +34,7 @@ const ScrollToTopButton: React.FC = () => {
             tabIndex={isVisible ? 0 : -1}
             aria-hidden={!isVisible}
             className={`
-                fixed bottom-6 right-6 z-50
+                scroll-to-top fixed bottom-6 right-6 z-30
                 w-12 h-12 rounded-full
                 bg-slate-800/70 backdrop-blur-sm
                 border-2 border-slate-700

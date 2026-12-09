@@ -155,22 +155,14 @@ const Contact: React.FC = () => {
         const hasError = touched[id] && errors[id];
         const errorId = `${id}-error`;
 
-        const commonLabelClasses = `
-            absolute -top-2.5 px-1 bg-slate-900 text-sm left-11
-            transition-all duration-300 pointer-events-none
-            peer-placeholder-shown:top-3.5 
-            peer-placeholder-shown:text-base 
-            peer-placeholder-shown:left-12
-            peer-placeholder-shown:px-0
-            peer-placeholder-shown:bg-transparent
-        `;
+        const commonLabelClasses = 'block mb-2 text-sm font-medium';
 
         const statefulLabelClasses = hasError 
             ? 'text-red-400' 
             : 'text-slate-400 peer-focus-visible:text-cyan-400';
         
         const commonInputClasses = `
-            peer block w-full bg-slate-800 border rounded-md py-3 text-white placeholder-transparent pl-12
+            peer block w-full bg-slate-800 border rounded-md py-3 text-white placeholder-slate-500 pl-12 text-base min-h-12
             transition-colors duration-300 focus:outline-none appearance-none
         `;
 
@@ -180,8 +172,9 @@ const Contact: React.FC = () => {
 
         return (
             <div>
+                <label htmlFor={id} className={`${commonLabelClasses} ${statefulLabelClasses}`}>{label}</label>
                 <div className={`relative ${hasError ? 'animate-shake' : ''}`}>
-                    <div className={`absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors duration-300 text-slate-500 peer-focus-visible:text-cyan-400 ${hasError ? '!text-red-400' : ''}`}>
+                    <div className={`absolute top-3.5 left-0 pl-4 flex items-center pointer-events-none transition-colors duration-300 text-slate-500 peer-focus-visible:text-cyan-400 ${hasError ? '!text-red-400' : ''}`}>
                         <IconComponent className="w-5 h-5" />
                     </div>
                     
@@ -198,7 +191,7 @@ const Contact: React.FC = () => {
                                 aria-required="true"
                                 className={`${commonInputClasses} ${statefulInputClasses} pr-10`}
                             >
-                                <option value="" disabled></option>
+                                <option value="" disabled>Choose a service</option>
                                 {serviceOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                             </select>
                             <ChevronDownIcon className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 pointer-events-none peer-focus-within:text-cyan-400"/>
@@ -221,15 +214,7 @@ const Contact: React.FC = () => {
                         })
                     )}
 
-                    <label
-                        htmlFor={id}
-                        className={`
-                            ${commonLabelClasses} ${statefulLabelClasses}
-                            ${ isSelect && formData[id] && '-top-2.5 !text-sm' }
-                        `}
-                    >
-                        {label}
-                    </label>
+
                 </div>
                 {hasError && (
                     <p 
@@ -301,7 +286,7 @@ const Contact: React.FC = () => {
                                                 <button
                                                     onClick={handleCopy}
                                                     type="button"
-                                                    className="p-1.5 text-slate-400 hover:text-cyan-400 focus:text-cyan-400 hover:bg-slate-800/80 focus:bg-slate-800/80 rounded transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                    className="min-w-11 min-h-11 flex items-center justify-center text-slate-400 hover:text-cyan-400 focus:text-cyan-400 hover:bg-slate-800/80 focus:bg-slate-800/80 rounded transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400"
                                                     title="Copy email address"
                                                     aria-label="Copy email address"
                                                 >
@@ -331,7 +316,9 @@ const Contact: React.FC = () => {
                         </div>
 
                         {/* Right Column: Form */}
-                        <div id="contact-form">
+                        <div id="contact-form" className="contact-form-panel">
+                            <h3 className="text-2xl font-semibold text-white mb-2">Tell us what you have in mind</h3>
+                            <p className="text-sm text-slate-400 mb-6">All fields are required except your phone number.</p>
                              {formStatus === 'success' ? (
                                 <div role="status" aria-live="polite" className="text-center h-full flex flex-col justify-center items-center py-10 transition-all duration-300 ease-in-out">
                                     <AnimatedCheckCircleIcon className="w-20 h-20 mx-auto" />

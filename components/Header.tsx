@@ -32,7 +32,7 @@ const Header: React.FC = () => {
         if (!isMenuOpen) return;
         const previousOverflow = document.documentElement.style.overflow;
         document.documentElement.style.overflow = 'hidden';
-        const background = Array.from(document.querySelectorAll<HTMLElement>('#root main, #root footer, #root header'));
+        const background = Array.from(document.querySelectorAll<HTMLElement>('#root main, #root footer, #root header, .scroll-to-top'));
         const previousInert = background.map(element => element.inert);
         background.forEach(element => { element.inert = true; });
         menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();

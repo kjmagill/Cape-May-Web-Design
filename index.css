@@ -181,3 +181,22 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
  .feature-caption { align-items: start; flex-direction: column; gap: 16px; }
  .feature-caption strong { font-size: 22px; }
 }
+
+/* Phone layouts prioritize usable actions and the work itself. */
+#contact-form { scroll-margin-top: 24px; }
+#contact-form :where(input, select, textarea) { scroll-margin-top: 120px; }
+.scroll-to-top[inert] { visibility: hidden; }
+.mobile-drawer > div:last-child { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (max-width: 600px) {
+ .hero-intro .editorial-link { display: flex; min-height: 52px; margin-top: 24px; padding: 14px 20px; border: 0; border-radius: 999px; background: #67e8f9; color: #071321; }
+ .hero-bottom { gap: 16px; }
+ .hero-work-link { min-height: 44px; width: 100%; justify-content: space-between; }
+ .project-presentation, .hero-feature .project-presentation { padding: 3% 8% 10% 0; aspect-ratio: 1.48; }
+ .presentation-phone, .hero-feature .presentation-phone { width: 24%; right: 0; bottom: 4%; }
+ .feature-caption, .gallery-caption { padding-top: 12px; }
+ .feature-visit { min-height: 44px; }
+ .gallery-project { padding-bottom: 24px; border-bottom: 1px solid #334155; }
+ .gallery-caption p { font-size: 14px; }
+ .contact-form-panel { border-top: 1px solid #334155; padding-top: 28px; }
+ .scroll-to-top { width: 44px; height: 44px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
