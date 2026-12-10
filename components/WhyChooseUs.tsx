@@ -90,10 +90,10 @@ const WhyChooseUs: React.FC = () => {
                             [ Intelligent Automation ]
                         </div>
                         <h3 className="text-3xl sm:text-4xl font-black text-white italic tracking-tight leading-tight">
-                            Autonomous Agency Solutions
+                            Automate the Busywork
                         </h3>
                         <p className="text-slate-400 mt-3 text-lg leading-relaxed">
-                            We go beyond static page layouts. We design and deploy custom digital agents and robust automation pipelines that run your business operations 24/7.
+                            We set up tools that follow up on new inquiries, schedule appointments, and keep your apps in sync.
                         </p>
                     </div>
 
