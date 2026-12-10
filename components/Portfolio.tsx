@@ -4,7 +4,7 @@ import ProjectPresentation from './ProjectPresentation';
 const projects = [
     { slug: 'backbay', title: 'Back Bay Rentals', category: 'Golf Cart Rentals & Booking', url: 'https://backbaybuggies.com' },
     { slug: 'cantocurb', title: 'Can To Curb', category: 'Trash & Recycling Valet Services', url: 'https://cantocurb.com' },
-    { slug: 'todesko', title: 'Lauren Todesko Bookkeeping', category: 'Professional Bookkeeping Services', url: 'https://todeskobookkeeping.com' },
+    { slug: 'todesko', title: 'Todesko Bookkeeping', category: 'Professional Bookkeeping Services', url: 'https://todeskobookkeeping.com' },
     { slug: 'golden-paver', title: 'Golden Paver Restorations', category: 'Paver Cleaning & Restoration', url: 'https://goldenpaver.com' },
     { slug: 'tmc', title: 'Tom Magill Construction', category: 'Custom Homes & Remodeling', url: 'https://tommagillconstruction.com' },
 ];
