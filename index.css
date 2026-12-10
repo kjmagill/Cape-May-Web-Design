@@ -161,19 +161,6 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 .presentation-browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .presentation-phone { position: absolute; right: 5%; bottom: 7%; width: 20%; padding: 4px; border: 1px solid #526070; border-radius: 16px; background: #29313c; box-shadow: 0 16px 32px rgb(0 0 0 / .3); overflow: hidden; }
 .presentation-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: contain; border-radius: 11px; }
-/* Extend the CanToCurb hero within its portfolio frames, preserving the source captures. */
-.presentation-cantocurb .presentation-hero-bleed { position: relative; overflow: hidden; }
-.presentation-cantocurb .presentation-phone .presentation-hero-bleed { border-radius: 11px; }
-.presentation-cantocurb .presentation-hero-bleed::after {
-    content: ""; position: absolute; inset: auto 0 0; height: 2.4%; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, #1e1f21 29%);
-}
-.presentation-cantocurb .presentation-phone .presentation-hero-bleed::after {
-    height: 8.1%; background: linear-gradient(to bottom, transparent, #1e1f21 8%);
-}
-@media (max-width: 600px) {
-    .presentation-cantocurb .presentation-phone .presentation-hero-bleed { border-radius: 7px; }
-}
 .hero-feature .project-presentation { aspect-ratio: 1.85; padding: 4% 16% 6% 7%; }
 .hero-feature .presentation-phone { width: 17%; right: 7%; bottom: 5%; border-radius: 24px; padding: 6px; }
 .hero-feature .presentation-phone img { border-radius: 18px; }
