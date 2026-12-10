@@ -17,10 +17,13 @@ const Hero: React.FC = () => (
                 </div>
                 <a href="#portfolio" className="hero-work-link"><span>Explore selected work</span><span aria-hidden="true">↓</span></a>
             </div>
-                <a className="hero-feature" href="https://vesper-painting-v2.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Vesper Painting (opens in a new tab)">
-                    <ProjectPresentation slug="vesper" title="Vesper Painting" priority />
-                    <span className="feature-caption"><span><strong>Vesper Painting</strong><span>Residential painting / Website design & development</span></span><span className="feature-visit">Explore the website <ArrowRightIcon className="w-5 h-5 -rotate-45" /></span></span>
-                </a>
+            <div className="hero-feature">
+                <ProjectPresentation slug="vesper" title="Vesper Painting" priority />
+                <div className="feature-caption">
+                    <span><strong>Vesper Painting</strong><span>Residential painting / Website design & development</span></span>
+                    <span className="feature-status">Website coming soon</span>
+                </div>
+            </div>
         </div>
     </section>
 );

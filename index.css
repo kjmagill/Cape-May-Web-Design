@@ -167,8 +167,8 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 .hero-feature .presentation-chrome { padding: 12px 16px; font-size: 11px; }
 .feature-caption { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 24px; }
 .feature-caption strong { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
-.feature-caption > span > span:not(.feature-visit) { display: block; color: #94a3b8; font-size: 13px; margin-top: 7px; }
-.feature-visit { display: flex; gap: 16px; align-items: center; font-size: 14px; color: #67e8f9; }
+.feature-caption > span > span { display: block; color: #94a3b8; font-size: 13px; margin-top: 7px; }
+.feature-status { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid #334155; border-radius: 999px; color: #cbd5e1; font-size: 13px; line-height: 1.35; }
 @media (max-width: 600px) {
  .hero-feature { margin-top: 40px; }
  .hero-feature .project-presentation { aspect-ratio: 1.48; padding: 8% 13% 10% 6%; }
@@ -192,7 +192,6 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
  .project-presentation, .hero-feature .project-presentation { padding: 3% 8% 10% 0; aspect-ratio: 1.48; }
  .presentation-phone, .hero-feature .presentation-phone { width: 24%; right: 0; bottom: 4%; }
  .feature-caption, .gallery-caption { padding-top: 12px; }
- .feature-visit { min-height: 44px; }
  .gallery-project { padding-bottom: 24px; border-bottom: 1px solid #334155; }
  .gallery-caption p { font-size: 14px; }
  .contact-form-panel { border-top: 1px solid #334155; padding-top: 28px; }
