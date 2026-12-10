@@ -93,7 +93,7 @@ const WhyChooseUs: React.FC = () => {
                             Automate the Busywork
                         </h3>
                         <p className="text-slate-400 mt-3 text-lg leading-relaxed">
-                            We set up tools that follow up on new inquiries, schedule appointments, and keep your apps in sync.
+                            We build custom tools that follow up on new inquiries, schedule appointments, and keep your apps in sync.
                         </p>
                     </div>
 
