@@ -16,7 +16,7 @@ Vesper Painting is the featured project, linked temporarily to https://vesper-pa
 ## Interface presentations, 2026-12-08
 Featured Vesper now has a full-width desktop and phone presentation below the introduction. Five client projects use the same CSS browser/phone frames with individual background tones. Desktop captures are approximately 1280x720; phone captures are 390x844. Captured public homepages on 2026-12-07 using the browser, with Vesper's slideshow paused. The source interfaces are not retouched or reconstructed. ProjectPresentation.tsx owns the shared presentation and below-fold lazy loading.
 
-Capture sources: vesper-painting-v2.vercel.app, backbaybuggies.com (current public branding: Back Bay Rentals), cantocurb.com, tommagillconstruction.com, goldenpaver.com, todeskobookkeeping.com. Vesper remains linked to its temporary deployment. Hornless Horse is a secondary text link only, per user preference. These are static paired captures, not screen recordings.
+Capture sources: vesper-painting-v2.vercel.app, backbaybuggies.com (current public branding: Back Bay Rentals), cantocurb.com, tommagillconstruction.com, goldenpaver.com, todeskobookkeeping.com. Vesper remains linked to its temporary deployment. These are static paired captures, not screen recordings.
 
 Verification: build, TypeScript, eight SEO checks, desktop visual review, 390px phone review, 320px overflow check, image loading and clean browser console. No contact submission.
 

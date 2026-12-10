@@ -169,8 +169,6 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 .feature-caption strong { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
 .feature-caption > span > span:not(.feature-visit) { display: block; color: #94a3b8; font-size: 13px; margin-top: 7px; }
 .feature-visit { display: flex; gap: 16px; align-items: center; font-size: 14px; color: #67e8f9; }
-.portfolio-secondary { margin-top: 64px; padding-top: 24px; border-top: 1px solid #334155; font-size: 13px; color: #94a3b8; }
-.portfolio-secondary a { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 600px) {
  .hero-feature { margin-top: 40px; }
  .hero-feature .project-presentation { aspect-ratio: 1.48; padding: 8% 13% 10% 6%; }

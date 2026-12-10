@@ -4,9 +4,9 @@ import ProjectPresentation from './ProjectPresentation';
 const projects = [
     { slug: 'backbay', title: 'Back Bay Rentals', category: 'Golf Cart Rentals & Booking', url: 'https://backbaybuggies.com' },
     { slug: 'cantocurb', title: 'Can To Curb', category: 'Trash & Recycling Valet Services', url: 'https://cantocurb.com' },
-    { slug: 'tmc', title: 'Tom Magill Construction', category: 'Custom Homes & Remodeling', url: 'https://tommagillconstruction.com' },
-    { slug: 'golden-paver', title: 'Golden Paver Restorations', category: 'Paver Cleaning & Restoration', url: 'https://goldenpaver.com' },
     { slug: 'todesko', title: 'Lauren Todesko Bookkeeping', category: 'Professional Bookkeeping Services', url: 'https://todeskobookkeeping.com' },
+    { slug: 'golden-paver', title: 'Golden Paver Restorations', category: 'Paver Cleaning & Restoration', url: 'https://goldenpaver.com' },
+    { slug: 'tmc', title: 'Tom Magill Construction', category: 'Custom Homes & Remodeling', url: 'https://tommagillconstruction.com' },
 ];
 
 const Portfolio: React.FC = () => (
@@ -25,7 +25,6 @@ const Portfolio: React.FC = () => (
                     </a>
                 ))}
             </div>
-            <p className="portfolio-secondary">Also in the studio: <a href="https://hornlesshorse.com" target="_blank" rel="noopener noreferrer">Hornless Horse, an independent AI project ↗</a></p>
         </div>
     </section>
 );
