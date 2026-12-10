@@ -87,7 +87,7 @@ const WhyChooseUs: React.FC = () => {
                     <div className="relative z-10 max-w-3xl mb-12">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs font-bold tracking-wider uppercase mb-4 shadow-sm shadow-cyan-500/5">
                             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                            [ Intelligent Automation ]
+                            [ Business Automation ]
                         </div>
                         <h3 className="text-3xl sm:text-4xl font-black text-white italic tracking-tight leading-tight">
                             Automate the Busywork
@@ -105,11 +105,11 @@ const WhyChooseUs: React.FC = () => {
                                 <div className="text-cyan-400 w-12 h-12 flex items-center justify-center rounded-xl bg-slate-800/80 border border-slate-700/60 lg:group-hover:scale-110 lg:group-hover:border-cyan-500/40 transition-all duration-300 mb-6 shadow-inner">
                                     <ChartTrendingUpIcon className="w-6 h-6" />
                                 </div>
-                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">01 // AUTOMATIONS</span>
-                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">Smart Pipelines</h4>
+                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">01 // QUOTE REQUESTS</span>
+                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">Follow Up Faster</h4>
                             </div>
                             <p className="text-slate-400 text-sm md:text-base mt-4 leading-relaxed">
-                                Automate lead capture, score prospects, draft service contracts, and synchronize your CRM platforms seamlessly with no manual data entry.
+                                Send a quick reply when someone requests a quote, save their details, and flag the request for your team.
                             </p>
                         </div>
 
@@ -119,11 +119,11 @@ const WhyChooseUs: React.FC = () => {
                                 <div className="text-cyan-400 w-12 h-12 flex items-center justify-center rounded-xl bg-slate-800/80 border border-slate-700/60 lg:group-hover:scale-110 lg:group-hover:border-cyan-500/40 transition-all duration-300 mb-6 shadow-inner">
                                     <UserIcon className="w-6 h-6" />
                                 </div>
-                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">02 // DIGITAL AGENTS</span>
-                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">Digital Employees</h4>
+                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">02 // CUSTOMER QUESTIONS</span>
+                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">Help After Hours</h4>
                             </div>
                             <p className="text-slate-400 text-sm md:text-base mt-4 leading-relaxed">
-                                Deploy highly trained conversational agents that answer customer inquiries, schedule client meetings, and qualify incoming South Jersey leads 24/7.
+                                Answer common questions and let customers book an appointment, even when you’re on a job or closed for the day.
                             </p>
                         </div>
 
@@ -133,11 +133,11 @@ const WhyChooseUs: React.FC = () => {
                                 <div className="text-cyan-400 w-12 h-12 flex items-center justify-center rounded-xl bg-slate-800/80 border border-slate-700/60 lg:group-hover:scale-110 lg:group-hover:border-cyan-500/40 transition-all duration-300 mb-6 shadow-inner">
                                     <InfinityIcon className="w-6 h-6" />
                                 </div>
-                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">03 // INGESTION</span>
-                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">System Glue</h4>
+                                <span className="font-mono text-cyan-400 font-extrabold text-[11px] tracking-wider block mb-2">03 // CONNECTED APPS</span>
+                                <h4 className="text-white font-extrabold text-xl tracking-tight lg:group-hover:text-cyan-300 transition-colors duration-300">Enter It Once</h4>
                             </div>
                             <p className="text-slate-400 text-sm md:text-base mt-4 leading-relaxed">
-                                Connect legacy databases, email accounts, and billing software like QuickBooks directly to state-of-the-art AI systems with zero friction.
+                                Connect your website, calendar, and tools like QuickBooks so you don’t have to type the same customer details into multiple apps.
                             </p>
                         </div>
                     </div>
