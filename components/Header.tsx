@@ -86,7 +86,7 @@ const Header: React.FC = () => {
                 <nav aria-label="Mobile" className="flex-1 min-h-0 overflow-y-auto px-6 py-6">
                     {navLinks.map((link, index) => <a key={link.name} href={link.href} onClick={closeMenu} className="flex items-center gap-5 py-4 border-b border-slate-700/50 text-2xl font-semibold tracking-tight text-white hover:text-cyan-300"><span className="text-xs font-mono text-cyan-300">0{index + 1}</span>{link.name}</a>)}
                     <a href="tel:6093006464" className="inline-flex items-center gap-3 mt-8 py-2 text-slate-300"><PhoneIcon className="w-4 h-4 text-cyan-300" />(609) 300-6464</a>
-                    <a href="mailto:capemaywebdesign@gmail.com" className="block text-sm text-slate-400 py-2 break-all">capemaywebdesign@gmail.com</a>
+                    <a href="mailto:kj@capemaywebdesign.com" className="block text-sm text-slate-400 py-2 break-all">kj@capemaywebdesign.com</a>
                 </nav>
                 <div className="p-6 border-t border-slate-700/50 shrink-0">
                     <a href="/#contact-form" onClick={closeMenu} className="coastal-button flex items-center justify-center gap-3 rounded-full py-3.5 font-semibold">Get a Quote <ArrowRightIcon className="w-4 h-4" /></a>

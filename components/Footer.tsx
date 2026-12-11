@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
             button.blur();
         }
         try {
-            await navigator.clipboard.writeText('capemaywebdesign@gmail.com');
+            await navigator.clipboard.writeText('kj@capemaywebdesign.com');
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
                             <div className="w-full max-w-[320px] h-11 sm:h-12 inline-flex items-center justify-between bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 text-sm sm:text-base font-semibold text-slate-200 hover:text-white px-4 sm:px-5 rounded-full transition-all duration-300 transform hover:scale-[1.02] focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-cyan-500 focus-within:ring-offset-slate-950">
                                 <div className="w-10 sm:w-7 flex-shrink-0" aria-hidden="true" />
                                 <a 
-                                    href="mailto:capemaywebdesign@gmail.com" 
+                                    href="mailto:kj@capemaywebdesign.com"
                                     className="flex-1 inline-flex items-center justify-center space-x-2.5 focus:outline-none focus-visible:underline rounded text-sm sm:text-base"
                                 >
                                     <EnvelopeIcon className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400"/>

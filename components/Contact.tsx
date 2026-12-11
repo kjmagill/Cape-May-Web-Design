@@ -35,7 +35,7 @@ const Contact: React.FC = () => {
 
     const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText('capemaywebdesign@gmail.com');
+            await navigator.clipboard.writeText('kj@capemaywebdesign.com');
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
@@ -276,11 +276,11 @@ const Contact: React.FC = () => {
                                         <span className="text-white font-semibold">Email</span><br/>
                                         <div className="flex items-center gap-1.5 mt-1 w-full overflow-hidden">
                                             <a 
-                                                href="mailto:capemaywebdesign@gmail.com" 
+                                                href="mailto:kj@capemaywebdesign.com"
                                                 className="text-slate-300 hover:text-cyan-400 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 rounded-sm text-xs min-[340px]:text-sm sm:text-base truncate block"
-                                                title="capemaywebdesign@gmail.com"
+                                                title="kj@capemaywebdesign.com"
                                             >
-                                                capemaywebdesign@gmail.com
+                                                kj@capemaywebdesign.com
                                             </a>
                                             <div className="relative flex items-center flex-shrink-0">
                                                 <button

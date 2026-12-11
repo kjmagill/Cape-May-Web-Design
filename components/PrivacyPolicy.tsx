@@ -45,7 +45,7 @@ const PrivacyPolicy: React.FC = () => {
                             </p>
                             <ul className="list-disc pl-6 space-y-2">
                                 <li>
-                                    <strong className="text-white">Information You Provide Voluntarily:</strong> When you contact us, fill out our estimate request forms, or correspond with us, you may provide personal details such as your name, business name, phone number (<a href="tel:6093006464" className="text-cyan-400 hover:underline">(609) 300-6464</a>), email address (<a href="mailto:capemaywebdesign@gmail.com" className="text-cyan-400 hover:underline">capemaywebdesign@gmail.com</a>), and project specifications.
+                                    <strong className="text-white">Information You Provide Voluntarily:</strong> When you contact us, fill out our estimate request forms, or correspond with us, you may provide personal details such as your name, business name, phone number (<a href="tel:6093006464" className="text-cyan-400 hover:underline">(609) 300-6464</a>), email address (<a href="mailto:kj@capemaywebdesign.com" className="text-cyan-400 hover:underline">kj@capemaywebdesign.com</a>), and project specifications.
                                 </li>
                                 <li>
                                     <strong className="text-white">Information Collected Automatically:</strong> We automatically collect standard diagnostic, browser, and navigation data when you access our site. This includes IP addresses, device types, operating systems, referring URLs, and specific pages viewed.
@@ -95,7 +95,7 @@ const PrivacyPolicy: React.FC = () => {
                                 You retain full ownership and rights over your personal data. At any time, you may request to access, update, correct, or permanently delete any of your personal information stored in our databases.
                             </p>
                             <p>
-                                To exercise these rights, please email us directly at <a href="mailto:capemaywebdesign@gmail.com" className="text-cyan-400 hover:underline">capemaywebdesign@gmail.com</a>. We will process and respond to your request within a reasonable, standard timeframe in compliance with legal mandates.
+                                To exercise these rights, please email us directly at <a href="mailto:kj@capemaywebdesign.com" className="text-cyan-400 hover:underline">kj@capemaywebdesign.com</a>. We will process and respond to your request within a reasonable, standard timeframe in compliance with legal mandates.
                             </p>
 
                             <h2 className="text-2xl font-bold text-white mt-8 mb-4">8. Changes to This Privacy Policy</h2>
@@ -111,7 +111,7 @@ const PrivacyPolicy: React.FC = () => {
                                 <p className="text-white font-bold">Cape May Web Design</p>
                                 <p>Serving Cape May, Wildwood, Ocean City, and all of South Jersey</p>
                                 <p>Phone: <a href="tel:6093006464" className="text-cyan-400 hover:underline">(609) 300-6464</a></p>
-                                <p>Email: <a href="mailto:capemaywebdesign@gmail.com" className="text-cyan-400 hover:underline font-semibold">capemaywebdesign@gmail.com</a></p>
+                                <p>Email: <a href="mailto:kj@capemaywebdesign.com" className="text-cyan-400 hover:underline font-semibold">kj@capemaywebdesign.com</a></p>
                             </div>
                         </div>
 
