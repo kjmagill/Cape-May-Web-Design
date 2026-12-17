@@ -6,8 +6,7 @@ const Hero: React.FC = () => (
     <section id="home" aria-labelledby="hero-heading" className="editorial-hero">
         <div className="editorial-shell">
             <div className="editorial-kicker"><span>Cape May roots. South Jersey reach.</span><span>Independent design & development</span></div>
-            <div className="hero-composition"><h1 id="hero-heading">More than<br />a website<span className="text-cyan-300">.</span><br /><span className="hero-outline">A growth engine.</span></h1>
-
+            <div className="hero-composition"><h1 id="hero-heading">More than <br className="hero-break" />a website<span className="text-cyan-300">.</span><br /><span className="hero-outline">A growth engine.</span></h1>
             </div>
             <div className="hero-bottom">
                 <p className="hero-note">Built with purpose.<br />Made for your business.</p>

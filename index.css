@@ -121,6 +121,31 @@ main .editorial-section-head h2, main .services-intro h2 { font-size: clamp(32px
 .service-row { display: grid; grid-template-columns: 40px 1fr; gap: 24px; border-top: 1px solid #334155; padding: 30px 0; }
 .service-row h3 { font-size: 24px; font-weight: 500; letter-spacing: -.025em; margin-bottom: 12px; }
 .service-row p { color: #a5b7cc; line-height: 1.75; font-size: 15px; }
+@media (min-width: 1100px) {
+ .editorial-hero { padding-top: clamp(120px, 14vh, 152px); }
+ .editorial-hero > .editorial-shell {
+   display: grid;
+   grid-template-columns: minmax(0, 2.25fr) minmax(280px, 1fr);
+   column-gap: clamp(44px, 5vw, 88px);
+   row-gap: clamp(48px, 7vh, 88px);
+   align-items: center;
+ }
+ .editorial-hero :is(.editorial-kicker, .hero-feature) { grid-column: 1 / -1; }
+ .editorial-hero .hero-feature { margin-top: 0; }
+ .editorial-hero h1 {
+   margin: 0 0 0 -.045em;
+   font-size: min(7.25vw, 112px);
+   line-height: 1.04;
+   letter-spacing: -.055em;
+ }
+ .hero-break, .hero-note { display: none; }
+ .hero-bottom { grid-template-columns: 1fr; gap: 24px; }
+ .hero-intro > p { max-width: 34ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; }
+ .hero-intro .editorial-link { margin-top: 8px; font-size: 17px; }
+ .hero-work-link { justify-self: start; gap: 14px; min-height: 44px; color: #cbd5e1; font-size: 14px; }
+ .hero-work-link > span:last-child { width: 34px; height: 34px; font-size: 19px; }
+ .hero-work-link:hover { color: #67e8f9; }
+}
 @media (max-width: 900px) {
  .editorial-shell { width: calc(100% - 48px); }
  .hero-bottom { grid-template-columns: 1.5fr 1fr; }
