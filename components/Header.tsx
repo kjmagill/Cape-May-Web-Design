@@ -64,18 +64,20 @@ const Header: React.FC = () => {
     return (
         <>
             <header className={`site-header fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 ${isScrolled ? 'bg-slate-900/95 backdrop-blur-md border-slate-700/50' : 'bg-slate-900/80 border-transparent'}`}>
-                <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+                <div className="editorial-shell h-20 xl:h-24 flex items-center justify-between gap-6">
                     <a href="/" aria-label="Cape May Web Design - Home" className="shrink-0 rounded-md">
-                        <img src="/img/logos/cmwd_logo_w_text.png" alt="Cape May Web Design" className="h-10 w-auto" />
+                        <img src="/img/logos/cmwd_logo_w_text.png" alt="Cape May Web Design" className="h-10 xl:h-12 w-auto" />
                     </a>
-                    <nav aria-label="Main" className="hidden xl:flex items-center gap-7">
-                        {navLinks.map(link => <a key={link.name} href={link.href} className="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors py-3">{link.name}</a>)}
-                        <a href="tel:6093006464" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"><PhoneIcon className="w-4 h-4 text-cyan-300" />(609) 300-6464</a>
-                        <a href="/#contact-form" className="coastal-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">Get a Quote <ArrowRightIcon className="w-4 h-4" /></a>
+                    <nav aria-label="Main" className="hidden xl:flex items-center gap-[clamp(1.5rem,2.4vw,2.5rem)] text-[15px]">
+                        {navLinks.map(link => <a key={link.name} href={link.href} className="font-medium text-slate-300 hover:text-cyan-300 transition-colors py-3">{link.name}</a>)}
                     </nav>
+                    <div className="hidden xl:flex items-center gap-6 text-[15px]">
+                        <a href="tel:6093006464" className="inline-flex min-h-11 items-center gap-2 text-slate-300 hover:text-white"><PhoneIcon className="w-4 h-4 text-cyan-300" />(609) 300-6464</a>
+                        <a href="/#contact-form" className="coastal-button inline-flex items-center gap-2 rounded-full px-6 min-h-12 font-semibold">Get a Quote <ArrowRightIcon className="w-4 h-4" /></a>
+                    </div>
                 </div>
             </header>
-            <button ref={toggleRef} type="button" onClick={() => setIsMenuOpen(open => !open)} aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isMenuOpen} aria-controls="mobile-menu" className="fixed top-[18px] right-6 z-[60] xl:hidden flex items-center justify-center w-11 h-11 rounded-full border border-slate-600/60 bg-slate-900 text-white">
+            <button ref={toggleRef} type="button" onClick={() => setIsMenuOpen(open => !open)} aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isMenuOpen} aria-controls="mobile-menu" className="fixed top-[18px] right-5 min-[601px]:right-6 min-[901px]:right-12 z-[60] xl:hidden flex items-center justify-center w-11 h-11 rounded-full border border-slate-600/60 bg-slate-900 text-white">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                     {isMenuOpen ? <path d="m5 5 10 10M15 5 5 15" /> : <path d="M3 5h14M3 10h14M3 15h14" />}
                 </svg>
