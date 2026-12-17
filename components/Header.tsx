@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRightIcon, PhoneIcon } from './icons';
 
 const navLinks = [
+    { name: 'Portfolio', href: '/#portfolio' },
     { name: 'Services', href: '/#services' },
     { name: 'Why Us', href: '/#why-us' },
-    { name: 'Portfolio', href: '/#portfolio' },
     { name: 'Testimonials', href: '/#testimonials' },
     { name: 'Blog', href: '/blog' },
 ];
