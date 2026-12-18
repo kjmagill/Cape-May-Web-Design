@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import TechStack from './components/TechStack';
 import Services from './components/Services';
 import WhyChooseUs from './components/WhyChooseUs';
 import Portfolio from './components/Portfolio';
@@ -71,7 +70,6 @@ const LandingPage: React.FC = () => {
         <Portfolio />
         <Services />
         <WhyChooseUs />
-        <TechStack />
         <Process />
         <Testimonials />
         <FAQ />

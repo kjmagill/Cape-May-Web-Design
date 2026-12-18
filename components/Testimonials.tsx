@@ -1,84 +1,41 @@
-import React from 'react';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
+import { useState } from 'react';
 
-const TestimonialCard: React.FC<{ quote: string; name: string; company: string }> = ({ quote, name, company }) => (
-    <figure className="bg-slate-800/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl border border-slate-700/50 flex flex-col h-full transition-all duration-500 transform lg:hover:-translate-y-1 lg:hover:border-cyan-500/50 lg:hover:shadow-2xl lg:hover:shadow-cyan-500/10">
-        <blockquote className="text-slate-300 italic mb-8 flex-grow text-lg leading-relaxed">
-            <p>"{quote}"</p>
-        </blockquote>
-        <figcaption className="flex items-center pt-6 border-t border-slate-700/50">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 flex items-center justify-center font-bold text-white text-xl mr-4 flex-shrink-0 shadow-lg shadow-cyan-500/20" aria-hidden="true">
-                {name.charAt(0)}
-            </div>
-            <div>
-                <cite className="font-bold text-white not-italic text-lg tracking-tight">{name}</cite>
-                <div className="text-cyan-400/80 text-sm font-medium uppercase tracking-wider mt-0.5">{company}</div>
-            </div>
-        </figcaption>
-    </figure>
-);
+const testimonialsData = [
+    {
+        quote: "KJ took us from zero online presence to a polished brand in just a couple of weeks. We started getting solid local leads almost immediately.",
+        name: "Josh & Chris",
+        company: "Golden Paver Owners",
+    },
+    {
+        quote: "Needed a modern website that didn't feel corporate or boring. KJ nailed what I was looking for, and clients are constantly telling me how much they love it.",
+        name: "Lauren T.",
+        company: "Certified Public Accountant",
+    },
+    {
+        quote: "Launching our new business was a big undertaking, but KJ made the technical side of things a breeze. Everything's now automated which is awesome!",
+        name: "Dan & Paul",
+        company: "Back Bay Owners",
+    },
+];
 
-const Testimonials: React.FC = () => {
-    const [sectionRef, isVisible] = useIntersectionObserver<HTMLElement>({ threshold: 0.2, triggerOnce: true });
-
-    const testimonialsData = [
-        {
-            quote: "KJ took us from zero online presence to a polished brand in just a couple of weeks. We started getting solid local leads almost immediately.",
-            name: "Josh & Chris",
-            company: "Golden Paver Owners",
-        },
-        {
-            quote: "Needed a modern website that didn't feel corporate or boring. KJ nailed what I was looking for, and clients are constantly telling me how much they love it.",
-            name: "Lauren T.",
-            company: "Certified Public Accountant",
-        },
-        {
-            quote: "Launching our new business was a big undertaking, but KJ made the technical side of things a breeze. Everything's now automated which is awesome!",
-            name: "Dan & Paul",
-            company: "Back Bay Owners",
-        },
-    ];
-
+export default function Testimonials() {
+    const [index, setIndex] = useState(0);
+    const { quote, name, company } = testimonialsData[index];
+    const count = testimonialsData.length;
     return (
-        <section 
-            id="testimonials" 
-            ref={sectionRef}
-            className="py-16 md:py-24 bg-slate-900"
-            aria-labelledby="testimonials-heading"
-        >
-            <div className="container mx-auto px-6 max-w-7xl">
-                <div 
-                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-                    }`}
-                >
-                    {/* 3. Pre-header accent framing matching the logo's custom line elements */}
-                    <div className="flex items-center justify-center gap-3.5 mb-4">
-                        <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-cyan-500"></span>
-                        <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 uppercase inline-block font-outfit">
-                            Local Testimonials
-                        </span>
-                        <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-cyan-500"></span>
-                    </div>
-                    <h2 id="testimonials-heading" className="text-4xl sm:text-5xl font-black text-white italic tracking-tight">Trusted by Shore Businesses</h2>
-                    <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">Hear directly from local business owners about how our work has impacted their success.</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                    {testimonialsData.map((testimonial, index) => (
-                        <div
-                            key={index}
-                            className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-                            }`}
-                            style={{ transitionDelay: `${index * 45}ms` }}
-                        >
-                            <TestimonialCard {...testimonial} />
-                        </div>
-                    ))}
+        <section id="testimonials" className="studio-section client-voices" aria-labelledby="testimonials-heading">
+            <div className="editorial-shell studio-split">
+                <h2 className="editorial-label" id="testimonials-heading">05 / Client notes</h2>
+                <figure aria-live="polite" aria-atomic="true">
+                    <blockquote>“{quote}”</blockquote>
+                    <figcaption>{name}<span>{company}</span></figcaption>
+                </figure>
+                <div className="quote-controls">
+                    <button aria-label="Previous testimonial" onClick={() => setIndex((index + count - 1) % count)}>←</button>
+                    <span>0{index + 1} / 0{count}</span>
+                    <button aria-label="Next testimonial" onClick={() => setIndex((index + 1) % count)}>→</button>
                 </div>
             </div>
         </section>
     );
-};
-
-export default Testimonials;
+}

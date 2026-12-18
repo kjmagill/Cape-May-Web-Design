@@ -1,3 +1,4 @@
+import BlogCard from './BlogCard';
 import React, { useState, useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -205,7 +206,7 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
             <main className="pt-32 md:pt-40 pb-24 md:pb-32">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div 
-                        className={`max-w-4xl mx-auto transition-all duration-500 ease-out ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                        className={`max-w-3xl mx-auto transition-all duration-500 ease-out ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
                     >
                         {/* Top Navigation Row */}
                         <div className="mb-10 flex items-center justify-between">
@@ -214,7 +215,7 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                                 className="group inline-flex items-center space-x-2 text-cyan-400 hover:text-cyan-300 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded-sm text-sm sm:text-base"
                             >
                                 <ArrowLeftIcon className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" />
-                                <span className="font-semibold">Back to Blog Listing</span>
+                                <span className="font-semibold">Back to the journal</span>
                             </a>
                         </div>
 
@@ -291,21 +292,21 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                                 </div>
                             </div>
 
-                            <article className="bg-slate-950/20 rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-800/30">
+                            <article className="reading-page">
                                 <header className="mb-8">
                                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black text-white leading-[1.12] tracking-tight mb-6">
                                         {post.title}
                                     </h1>
                                     <div className="text-slate-400 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm border-b border-slate-800/60 pb-6">
-                                        <div className="flex items-center space-x-2 bg-slate-900/40 px-3 py-1.5 rounded-full border border-slate-800/50">
+                                        <div className="flex items-center space-x-2 py-1.5">
                                             <UserIcon className="w-4 h-4 text-cyan-400/80" />
                                             <span className="font-medium text-slate-300">By {post.author}</span>
                                         </div>
-                                        <div className="flex items-center space-x-2 bg-slate-900/40 px-3 py-1.5 rounded-full border border-slate-800/50">
+                                        <div className="flex items-center space-x-2 py-1.5">
                                             <CalendarDaysIcon className="w-4 h-4 text-cyan-400/80" />
                                             <span className="font-medium text-slate-300">{post.date}</span>
                                         </div>
-                                        <div className="flex items-center space-x-2 bg-slate-900/40 px-3 py-1.5 rounded-full border border-slate-800/50">
+                                        <div className="flex items-center space-x-2 py-1.5">
                                             <ClockIcon className="w-4 h-4 text-cyan-400/80" />
                                             <span className="font-medium text-slate-300">{computedReadingTime}</span>
                                         </div>
@@ -465,122 +466,19 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                             </article>
                         </div>
 
-                        {/* High-Conversion consultation web audit CTA card */}
-                        <div className="relative overflow-hidden my-16 p-8 md:p-10 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-slate-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                            <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 rounded-full blur-[90px] pointer-events-none"></div>
-                            <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/5 rounded-full blur-[90px] pointer-events-none"></div>
-
-                            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                                <div className="max-w-xl">
-                                    <span className="text-[11px] font-bold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-400 uppercase inline-block mb-3 font-sans">
-                                        Grow Your Local Business
-                                    </span>
-                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug mb-4">
-                                        Is Your Website Attracting Real South Jersey Customers?
-                                    </h3>
-                                    <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                                        Many local websites lose clients because they load slowly or aren't optimized for local search. Let us review your page speed, mobile performance, and local rankings with a completely free 15-minute video walkthrough.
-                                    </p>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-400 text-xs font-semibold">
-                                        <div className="flex items-center space-x-2">
-                                            <span className="text-cyan-400 text-base">✓</span>
-                                            <span>Free Screen-Recording Analysis</span>
-                                        </div>
-                                        <div className="flex items-center space-x-2">
-                                            <span className="text-cyan-400 text-base">✓</span>
-                                            <span>Keyword & Search Gaps Report</span>
-                                        </div>
-                                        <div className="flex items-center space-x-2">
-                                            <span className="text-cyan-400 text-base">✓</span>
-                                            <span>Exact Speed & Mobile Fixes</span>
-                                        </div>
-                                        <div className="flex items-center space-x-2">
-                                            <span className="text-cyan-400 text-base">✓</span>
-                                            <span>Zero Obligations or Pressure</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="flex flex-col sm:flex-row lg:flex-col justify-center gap-4 shrink-0 w-full lg:w-auto">
-                                    <a 
-                                        href="/#contact" 
-                                        className="group relative overflow-hidden inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:via-sky-300 hover:to-blue-400 text-white coastal-button font-bold py-3.5 px-6 rounded-full transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(34,211,238,0.1),_0_0_12px_rgba(34,211,238,0.15)] hover:shadow-[0_4px_16px_rgba(59,130,246,0.15),_0_0_25px_rgba(34,211,238,0.45)] text-center text-sm w-full sm:w-1/2 lg:w-full"
-                                    >
-                                        <span className="absolute inset-0 w-full h-full rounded-full bg-slate-950/15 group-hover:bg-slate-950/5 transition-colors duration-300 pointer-events-none" />
-                                        <span className="relative z-10">Request Free Audit</span>
-                                        <ArrowRightIcon className="relative z-10 w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-1" />
-                                    </a>
-                                    <a 
-                                        href="tel:6093006464" 
-                                        className="inline-flex items-center justify-center space-x-2 bg-slate-950/60 backdrop-blur-sm border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-semibold py-3.5 px-6 rounded-full transition-all duration-300 transform hover:scale-[1.02] text-center text-sm w-full sm:w-1/2 lg:w-full"
-                                    >
-                                        <span>Call Now: (609) 300-6464</span>
-                                    </a>
-                                </div>
+                        <aside className="my-16 py-10 border-y border-slate-700">
+                            <p className="editorial-label">Cape May Web Design</p>
+                            <h2 className="mt-5 text-3xl tracking-tight text-white">Want a second look at your site?</h2>
+                            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-5">
+                                <a href="/#contact" className="editorial-link">Request a free review <span aria-hidden="true">↗</span></a>
+                                <a href="tel:6093006464">(609) 300-6464</a>
                             </div>
-                        </div>
-
-                        {/* Read Next Section / Related Articles */}
+                        </aside>
                         {relatedPosts.length > 0 && (
-                            <div className="border-t border-slate-800/60 pt-16 mt-16">
-                                <div className="flex items-center justify-between mb-8">
-                                    <h4 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                                        More From Our Insights
-                                    </h4>
-                                    <a 
-                                        href="/blog" 
-                                        className="group flex items-center space-x-1 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-                                    >
-                                        <span>View All Posts</span>
-                                        <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                    </a>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    {relatedPosts.map((rPost) => (
-                                        <a 
-                                            key={rPost.slug}
-                                            href={`/blog/${rPost.slug}`}
-                                            className="group relative flex flex-col h-full bg-slate-950/20 hover:bg-slate-950/50 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20"
-                                        >
-                                            {/* Image container */}
-                                            <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden mb-4 bg-slate-950">
-                                                <img 
-                                                    src={rPost.imageUrl} 
-                                                    alt={rPost.title}
-                                                    className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                                                    referrerPolicy="no-referrer"
-                                                    loading="lazy"
-                                                />
-                                                <div className="absolute top-3 left-3">
-                                                    <span className="text-[10px] font-bold text-cyan-200 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-md border border-cyan-500/15 uppercase tracking-wider">
-                                                        {rPost.tags[0]}
-                                                    </span>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex-1 flex flex-col justify-between">
-                                                <div>
-                                                    <div className="flex items-center space-x-3 text-xs text-slate-400 mb-2.5 font-mono">
-                                                        <span>{rPost.date}</span>
-                                                        <span>•</span>
-                                                        <span>{calculateReadingTime(rPost)}</span>
-                                                    </div>
-                                                    <h5 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-2">
-                                                        {rPost.title}
-                                                    </h5>
-                                                    <p className="text-slate-400 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
-                                                        {rPost.excerpt}
-                                                    </p>
-                                                </div>
-                                                <span className="inline-flex items-center space-x-1.5 text-xs font-bold text-cyan-400 group-hover:text-cyan-300 transition-colors mt-auto">
-                                                    <span>Read Article</span>
-                                                    <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                                                </span>
-                                            </div>
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
+                            <section aria-label="Related articles">
+                                <h2 className="mb-6 text-2xl tracking-tight text-white">More from the journal</h2>
+                                {relatedPosts.map(post => <div key={post.slug}><BlogCard post={post} /></div>)}
+                            </section>
                         )}
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { SpinnerIcon, ArrowRightIcon, UserIcon, EnvelopeIcon, AnimatedCheckCircleIcon, MapPinIcon, PhoneIcon, ClipboardDocumentListIcon, ChevronDownIcon, ClipboardIcon, CheckIcon } from './icons';
+import { SpinnerIcon, ArrowRightIcon, UserIcon, EnvelopeIcon, AnimatedCheckCircleIcon, PhoneIcon, ClipboardDocumentListIcon, ChevronDownIcon, ClipboardIcon, CheckIcon } from './icons';
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwUfQ1gDlEQSBKLRohNoVfV3zlRVR8m6aECn-WRQyQFKAc20MhLsXiwHzCbMYDP0SK/exec';
 
@@ -139,9 +139,10 @@ const Contact: React.FC = () => {
     const serviceOptions = [
         'Custom Website Design',
         'E-commerce Store',
-        'Targeted SEO & Marketing',
+        'Brand Strategy & Identity',
+        'Local SEO & Marketing',
         'AI Workflows & Automations',
-        'Agentic Digital Employees',
+        'AI Assistants',
         'Other Inquiry'
     ];
 
@@ -230,148 +231,75 @@ const Contact: React.FC = () => {
     };
 
     return (
-        <section 
-            id="contact" 
-            className="py-16 md:py-24 bg-slate-800"
-            aria-labelledby="contact-heading"
-        >
-            <div className="container mx-auto px-6 max-w-7xl">
-                <div
-                    className="text-center mb-10 md:mb-14"
-                >
-                    <div className="flex items-center justify-center gap-3.5 mb-4">
-                        <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-cyan-500"></span>
-                        <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 uppercase inline-block font-outfit">
-                            Connect Today
-                        </span>
-                        <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-cyan-500"></span>
+        <section id="contact" className="studio-section inquiry" aria-labelledby="contact-heading">
+            <div className="editorial-shell studio-split">
+                <div>
+                    <p className="editorial-label">08 / Contact</p>
+                    <h2 id="contact-heading">What are you<br />working on?</h2>
+                    <p className="inquiry-note">Tell us a little about your business and what you’d like to change. We’ll follow up with questions and a free quote.</p>
+                    <a href="tel:6093006464" className="inline-flex items-center min-h-11">(609) 300-6464</a>
+                    <div className="email-line">
+                        <a href="mailto:kj@capemaywebdesign.com">kj@capemaywebdesign.com</a>
+                        <button type="button" onClick={handleCopy} aria-label={copied ? 'Email copied' : 'Copy email address'}>
+                            {copied ? <CheckIcon className="size-4" /> : <ClipboardIcon className="size-4" />}
+                        </button>
                     </div>
-                    <h2 id="contact-heading" className="text-4xl sm:text-5xl font-black text-white italic tracking-tight">Ready to Grow Your Business?</h2>
-                    <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">
-                        Tell us about your project. We'll provide a free, no-obligation quote and a clear strategy to help you achieve your goals online.
-                    </p>
+                    <img className="cape-light" src="/cape-light.svg" alt="" width="540" height="240" loading="lazy" />
                 </div>
-
-                <div
-                    className="max-w-5xl mx-auto bg-slate-900 rounded-2xl shadow-2xl p-6 sm:p-10 md:p-16 border border-slate-700/50"
-                >
-                    <div className="grid md:grid-cols-2 md:gap-x-12">
-                        {/* Left Column: Contact Info */}
-                        <div className="mb-12 md:mb-0">
-                            <h3 className="text-2xl font-bold text-white mb-3">Contact Information</h3>
-                            <p className="text-slate-400 mb-8">
-                                We're here to help. Reach out to us anytime and we'll happily answer your questions.
-                            </p>
-                            <ul className="space-y-6">
-                                <li className="flex items-start space-x-4">
-                                    <div className="mt-1 flex-shrink-0"><PhoneIcon className="w-5 h-5 text-cyan-400"/></div>
-                                    <div>
-                                        <span className="text-white font-semibold">Phone</span><br/>
-                                        <a href="tel:6093006464" className="text-slate-300 hover:text-cyan-400 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 rounded-sm">(609) 300-6464</a>
-                                    </div>
-                                </li>
-                                <li className="flex items-start space-x-4">
-                                    <div className="mt-1 flex-shrink-0"><EnvelopeIcon className="w-5 h-5 text-cyan-400"/></div>
-                                    <div className="min-w-0 flex-1">
-                                        <span className="text-white font-semibold">Email</span><br/>
-                                        <div className="flex items-center gap-1.5 mt-1 w-full overflow-hidden">
-                                            <a 
-                                                href="mailto:kj@capemaywebdesign.com"
-                                                className="text-slate-300 hover:text-cyan-400 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 rounded-sm text-xs min-[340px]:text-sm sm:text-base truncate block"
-                                                title="kj@capemaywebdesign.com"
-                                            >
-                                                kj@capemaywebdesign.com
-                                            </a>
-                                            <div className="relative flex items-center flex-shrink-0">
-                                                <button
-                                                    onClick={handleCopy}
-                                                    type="button"
-                                                    className="min-w-11 min-h-11 flex items-center justify-center text-slate-400 hover:text-cyan-400 focus:text-cyan-400 hover:bg-slate-800/80 focus:bg-slate-800/80 rounded transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400"
-                                                    title="Copy email address"
-                                                    aria-label="Copy email address"
-                                                >
-                                                    {copied ? (
-                                                         <CheckIcon className="w-4 h-4 text-emerald-400" />
-                                                      ) : (
-                                                         <ClipboardIcon className="w-4 h-4" />
-                                                      )}
-                                                </button>
-                                                {copied && (
-                                                    <span role="tooltip" className="absolute left-1/2 -translate-x-1/2 -top-10 bg-slate-950 text-white text-xs px-2.5 py-1 rounded shadow-xl whitespace-nowrap transition-all duration-200 z-10 border border-slate-800">
-                                                        Copied!
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li className="flex items-start space-x-4">
-                                    <div className="mt-1 flex-shrink-0"><MapPinIcon className="w-5 h-5 text-cyan-400"/></div>
-                                    <div>
-                                        <span className="text-white font-semibold">Service Area</span><br/>
-                                        <span className="text-slate-300">Proudly serving Cape May, The Wildwoods, Ocean City, Sea Isle City, Avalon, Stone Harbor, and all of Cape May County.</span>
-                                    </div>
-                                </li>
-                            </ul>
+                <div id="contact-form" className="contact-form-panel">
+                    <h3 className="text-2xl font-medium tracking-tight text-white mb-2">Request a quote</h3>
+                    <p className="text-sm text-slate-400 mb-6">All fields are required except your phone number.</p>
+                     {formStatus === 'success' ? (
+                        <div role="status" aria-live="polite" className="text-center h-full flex flex-col justify-center items-center py-10 transition-all duration-300 ease-in-out">
+                            <AnimatedCheckCircleIcon className="w-20 h-20 mx-auto" />
+                            <h3 className="text-2xl font-bold text-white mt-4">Thank you!</h3>
+                            <p className="text-slate-300 mt-2 mb-8">Your message has been sent successfully. We'll be in touch soon.</p>
+                            <button
+                                onClick={() => setFormStatus('idle')}
+                                className="inline-flex items-center space-x-2 text-cyan-400 hover:text-cyan-300 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md px-4 py-2 border border-cyan-500/30 hover:bg-cyan-500/10"
+                            >
+                                <span>Send Another Message</span>
+                                <ArrowRightIcon className="w-4 h-4" />
+                            </button>
                         </div>
-
-                        {/* Right Column: Form */}
-                        <div id="contact-form" className="contact-form-panel">
-                            <h3 className="text-2xl font-semibold text-white mb-2">Tell us what you have in mind</h3>
-                            <p className="text-sm text-slate-400 mb-6">All fields are required except your phone number.</p>
-                             {formStatus === 'success' ? (
-                                <div role="status" aria-live="polite" className="text-center h-full flex flex-col justify-center items-center py-10 transition-all duration-300 ease-in-out">
-                                    <AnimatedCheckCircleIcon className="w-20 h-20 mx-auto" />
-                                    <h3 className="text-2xl font-bold text-white mt-4">Thank you!</h3>
-                                    <p className="text-slate-300 mt-2 mb-8">Your message has been sent successfully. We'll be in touch soon.</p>
-                                    <button 
-                                        onClick={() => setFormStatus('idle')}
-                                        className="inline-flex items-center space-x-2 text-cyan-400 hover:text-cyan-300 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md px-4 py-2 border border-cyan-500/30 hover:bg-cyan-500/10"
-                                    >
-                                        <span>Send Another Message</span>
-                                        <ArrowRightIcon className="w-4 h-4" />
-                                    </button>
+                    ) : (
+                        <form onSubmit={handleSubmit} noValidate>
+                            <div className="inquiry-fields">
+                                {renderField('name', 'Your Name', UserIcon, { type: 'text' })}
+                                {renderField('email', 'Your Email', EnvelopeIcon, { type: 'email' })}
+                                {renderField('phone', 'Phone (Optional)', PhoneIcon, { type: 'tel' })}
+                                {renderField('service', 'Service of Interest', ClipboardDocumentListIcon, { isSelect: true })}
+                                {renderField('message', 'Project details', EnvelopeIcon, { isTextArea: true })}
+                            </div>
+                            <div className="mt-6">
+                                <button
+                                    type="submit"
+                                    className="group relative overflow-hidden w-full justify-center flex items-center bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:via-sky-300 hover:to-blue-400 text-white coastal-button font-extrabold py-3.5 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(34,211,238,0.15),_0_0_20px_rgba(34,211,238,0.2)] hover:shadow-[0_4px_16px_rgba(59,130,246,0.2),_0_0_30px_rgba(34,211,238,0.55)] disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-slate-900"
+                                    disabled={formStatus === 'submitting'}
+                                >
+                                    <span className="absolute inset-0 w-full h-full rounded-full bg-slate-950/15 group-hover:bg-slate-950/5 transition-colors duration-300 pointer-events-none" />
+                                    {formStatus === 'submitting' ? (
+                                        <span className="relative z-10 flex items-center justify-center">
+                                            <SpinnerIcon className="-ml-1 mr-3 h-5 w-5 text-white animate-spin" />
+                                            Sending...
+                                        </span>
+                                    ) : (
+                                        <span className="relative z-10 flex items-center space-x-2">
+                                            <span>Send Message</span>
+                                            <ArrowRightIcon className="w-5 h-5 text-white transition-transform duration-300 group-hover:translate-x-1" />
+                                        </span>
+                                    )}
+                                </button>
+                                <div role="status" aria-live="polite">
+                                    {formStatus === 'error' && (
+                                        <p className="mt-4 text-center text-red-400">
+                                            Something went wrong. Please try again later.
+                                        </p>
+                                    )}
                                 </div>
-                            ) : (
-                                <form onSubmit={handleSubmit} noValidate>
-                                    <div className="flex flex-col space-y-6">
-                                        {renderField('name', 'Your Name', UserIcon, { type: 'text' })}
-                                        {renderField('email', 'Your Email', EnvelopeIcon, { type: 'email' })}
-                                        {renderField('phone', 'Phone (Optional)', PhoneIcon, { type: 'tel' })}
-                                        {renderField('service', 'Service of Interest', ClipboardDocumentListIcon, { isSelect: true })}
-                                        {renderField('message', 'Tell us about your project...', EnvelopeIcon, { isTextArea: true })}
-                                    </div>
-                                    <div className="mt-6">
-                                        <button 
-                                            type="submit" 
-                                            className="group relative overflow-hidden w-full justify-center flex items-center bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:via-sky-300 hover:to-blue-400 text-white coastal-button font-extrabold py-3.5 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(34,211,238,0.15),_0_0_20px_rgba(34,211,238,0.2)] hover:shadow-[0_4px_16px_rgba(59,130,246,0.2),_0_0_30px_rgba(34,211,238,0.55)] disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-slate-900"
-                                            disabled={formStatus === 'submitting'}
-                                        >
-                                            <span className="absolute inset-0 w-full h-full rounded-full bg-slate-950/15 group-hover:bg-slate-950/5 transition-colors duration-300 pointer-events-none" />
-                                            {formStatus === 'submitting' ? (
-                                                <span className="relative z-10 flex items-center justify-center">
-                                                    <SpinnerIcon className="-ml-1 mr-3 h-5 w-5 text-white animate-spin" />
-                                                    Sending...
-                                                </span>
-                                            ) : (
-                                                <span className="relative z-10 flex items-center space-x-2">
-                                                    <span>Send Message</span>
-                                                    <ArrowRightIcon className="w-5 h-5 text-white transition-transform duration-300 group-hover:translate-x-1" />
-                                                </span>
-                                            )}
-                                        </button>
-                                        <div role="status" aria-live="polite">
-                                            {formStatus === 'error' && (
-                                                <p className="mt-4 text-center text-red-400">
-                                                    Something went wrong. Please try again later.
-                                                </p>
-                                            )}
-                                        </div>
-                                    </div>
-                                </form>
-                            )}
-                        </div>
-                    </div>
+                            </div>
+                        </form>
+                    )}
                 </div>
             </div>
         </section>

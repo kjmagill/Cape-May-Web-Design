@@ -1,5 +1,4 @@
 import React from 'react';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { blogPosts } from './blogPosts';
 import BlogCard from './BlogCard';
 
@@ -28,7 +27,6 @@ const jsonLd = {
 };
 
 const Blog: React.FC = () => {
-    const [sectionRef, isVisible] = useIntersectionObserver<HTMLElement>({ threshold: 0.2, triggerOnce: true });
 
     React.useEffect(() => {
         try {
@@ -49,45 +47,16 @@ const Blog: React.FC = () => {
     }, []);
 
     return (
-        <section 
-            id="blog" 
-            ref={sectionRef}
-            className="py-16 md:py-24 bg-slate-900"
-            aria-labelledby="blog-heading"
-        >
-            <div className="container mx-auto px-6 max-w-7xl">
-                <div 
-                    className={`text-center mb-10 md:mb-14 transition-all duration-500 ease-out ${
-                        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-                    }`}
-                >
-                    {/* 3. Pre-header accent framing matching the logo's custom line elements */}
-                    <div className="flex items-center justify-center gap-3.5 mb-4">
-                        <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-cyan-500"></span>
-                        <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 uppercase inline-block font-outfit">
-                            Insights & Strategy
-                        </span>
-                        <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-cyan-500"></span>
-                    </div>
-                    <h2 id="blog-heading" className="text-4xl sm:text-5xl font-black text-white italic tracking-tight">Fuel Your Growth: Digital Insights</h2>
-                    <p className="text-slate-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">Actionable advice and local marketing tips to help your business thrive online.</p>
+        <section id="blog" className="studio-section journal" aria-labelledby="blog-heading">
+            <div className="editorial-shell">
+                <p className="editorial-label">07 / Journal</p>
+                <div className="journal-head">
+                    <h2 id="blog-heading">Reading list.</h2>
+                    <a className="editorial-link" href="/blog">Visit the journal <span aria-hidden="true">→</span></a>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                    {recentPosts.map((post, index) => (
-                         <div
-                            key={index}
-                            className={`transition-all duration-500 ease-out ${
-                                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-                            }`}
-                            style={{ transitionDelay: `${index * 45}ms` }}
-                        >
-                            <BlogCard post={post} />
-                        </div>
-                    ))}
-                </div>
+                {recentPosts.map(post => <div key={post.slug}><BlogCard post={post} /></div>)}
             </div>
         </section>
     );
 };
-
 export default Blog;
