@@ -5,7 +5,7 @@ const questions = [
     ['How long does a website take?', 'Most custom sites take two to four weeks. A shop, booking system or custom app can take six to eight weeks or longer. We agree on a schedule before work begins.', 1],
     ['Can I make updates myself?', 'Yes. We show you how to change text and photos. For frequent changes to menus, prices or seasonal hours, we can build an editor around those tasks.', 3],
     ['Who owns the finished site?', 'After final payment, you own the custom code, designs and copy we create for you. We hand over access to the project files. Third-party tools and licensed assets have their own terms.', 3],
-    ['Can you connect bookings, menus or an online store?', 'Yes. We can connect your existing reservation system, build a menu your staff can update or set up a shop with online checkout.', 1],
+    ['Can you integrate third-party services into my website?', 'Yes. We can connect your site to the services you already use, including specialized software for your industry. For example, a restaurant could update its menu in one place and have the changes appear on its website. We can also build custom connections when there’s no ready-made option.', 1],
     ['Can you help people find us on Google?', 'We work on your Google Business Profile, service descriptions and location pages so people can see what you offer and where you work.', 2],
     ['Can you design our logo and write the copy?', 'Yes. We can develop a visual identity and write your pages, or work with the brand and material you already have.', 2],
     ['Do you start with a template?', 'We design and code the layout around your business, your photographs and the tasks your customers need to complete.', 1],

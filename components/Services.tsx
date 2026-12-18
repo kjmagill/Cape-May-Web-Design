@@ -22,7 +22,7 @@ const SERVICES_DATA = [
     },
     {
         title: 'AI & Business Automation',
-        description: 'We build AI assistants that answer common questions and book appointments after hours. We can also confirm quote requests and sync customer details with your calendar and QuickBooks.',
+        description: 'We build AI assistants that answer common questions and book appointments after hours. We also connect the apps you use so a new quote request can update your customer records and alert your team.',
         id: 'service-apps',
         serviceType: 'AI & Smart Automation'
     }
