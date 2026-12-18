@@ -344,27 +344,38 @@ main .editorial-section-head h2, main .services-intro h2, main .local-advantage 
   .inquiry .cape-light, .contact-form-panel > p { display:none; }
   #contact-form { scroll-margin-top:0; }
   .contact-form-panel > h3 { margin-bottom:14px; font-size:22px; }
-  .inquiry-fields { grid-template-columns:1fr; gap:10px; }
+  .inquiry-fields { grid-template-columns:1fr; gap:12px; }
   .inquiry-fields > div { position:relative; }
   .inquiry-fields label {
-    position:absolute; top:6px; left:13px; z-index:1; margin:0;
+    position:absolute; top:6px; left:17px; z-index:1; margin:0;
     font-size:12px; line-height:16px; pointer-events:none;
+    transition:transform .16s ease, font-size .16s ease, color .16s ease;
+  }
+  .inquiry-fields > div:has(:placeholder-shown:not(:focus)) label {
+    transform:translateY(13px); font-size:16px; font-weight:400;
   }
   .inquiry-fields > div:focus-within label { color:#67e8f9; }
+  .inquiry-fields label[for="service"] { clip-path:inset(50%); }
   .inquiry-fields .relative > .absolute:first-child { display:none; }
-  .inquiry-fields :is(input,select,textarea) {
-    padding:23px 12px 6px; line-height:24px; min-height:55px;
+  .inquiry-fields :is(input,select), .inquiry-fields .relative:has(textarea) {
+    border-radius:12px; background:#0e1a2e; border-color:#394c65;
   }
-  .inquiry-fields select { padding-right:36px; }
-  .inquiry-fields .relative:has(textarea) {
-    padding-top:22px; background:#0f192c; border:1px solid #475569; border-radius:6px;
+  .inquiry-fields input { padding:22px 16px 6px; line-height:24px; }
+  .inquiry-fields select { padding:0 40px 0 16px; height:54px; }
+  .inquiry-fields select:has(option:checked:disabled) { color:#cbd5e1; }
+  .inquiry-fields select + svg { color:#67e8f9; }
+  .inquiry-fields .relative:has(textarea) { padding-top:22px; border:1px solid #394c65; }
+  .inquiry-fields textarea {
+    background:transparent; height:64px; padding:0 16px 8px; border:0; resize:vertical;
   }
-  .inquiry-fields .relative:has(textarea:focus) { outline:2px solid #67e8f9; outline-offset:2px; }
-  .inquiry-fields textarea:focus-visible { outline:none; }
-  .inquiry-fields .relative:has(textarea[aria-invalid="true"]) { border-color:#f87171; }
-  .inquiry-fields textarea { height:64px; padding-top:0; border:0; resize:vertical; box-shadow:none; }
-  .inquiry-fields + div { margin-top:14px; }
+  .inquiry-fields :is(input,select,textarea):focus { outline:none; box-shadow:none; }
+  .inquiry-fields :is(input,select):focus, .inquiry-fields .relative:has(textarea:focus) {
+    border-color:#67e8f9; box-shadow:0 0 0 2px rgb(103 232 249 / .12);
+  }
+  .inquiry-fields :is(input,select)[aria-invalid="true"], .inquiry-fields .relative:has(textarea[aria-invalid="true"]) { border-color:#f87171; }
+  .inquiry-fields + div { margin-top:16px; }
   .inquiry form button[type=submit] { width:100%; padding-block:12px; }
+  .scroll-to-top.near-contact { display:none; }
   .footer-line { flex-direction:column; align-items:start; gap:16px; }
   .footer-line:last-child { padding-right:0; gap:0; }
   .footer-links { gap:16px; }

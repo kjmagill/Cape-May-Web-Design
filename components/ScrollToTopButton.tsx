@@ -4,6 +4,16 @@ import { ArrowUpIcon } from './icons';
 const ScrollToTopButton: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false);
 
+    const [nearContact, setNearContact] = useState(false);
+
+    useEffect(() => {
+        const contact = document.getElementById('contact');
+        if (!contact) return;
+        const observer = new IntersectionObserver(([entry]) => setNearContact(entry.isIntersecting));
+        observer.observe(contact);
+        return () => observer.disconnect();
+    }, []);
+
     const toggleVisibility = () => {
         if (window.scrollY > 300) {
             setIsVisible(true);
@@ -34,7 +44,7 @@ const ScrollToTopButton: React.FC = () => {
             tabIndex={isVisible ? 0 : -1}
             aria-hidden={!isVisible}
             className={`
-                scroll-to-top fixed bottom-6 right-6 z-30
+                scroll-to-top ${nearContact ? 'near-contact' : ''} fixed bottom-6 right-6 z-30
                 w-12 h-12 rounded-full
                 bg-slate-800/70 backdrop-blur-sm
                 border-2 border-slate-700
