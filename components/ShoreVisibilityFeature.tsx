@@ -39,7 +39,7 @@ const ShoreVisibilityFeature: React.FC = () => (
         </h2>
         <p>
           Shore Visibility Score checks your Google listing, reviews, and website against 5 to 8
-          nearby competitors, then gives you a score out of 100 and your top 3 fixes.
+          nearby competitors, then gives you a score out of 100 and the fixes that matter most.
         </p>
         <p>
           A real person does the checking. If we cannot check something, we leave those points out
@@ -96,7 +96,7 @@ const ShoreVisibilityFeature: React.FC = () => (
             </li>
           ))}
         </ul>
-        <p className="svf-panel-foot">Your report ranks your top 3 fixes, biggest help first.</p>
+        <p className="svf-panel-foot">Your report ranks your biggest fixes, biggest help first.</p>
       </div>
     </div>
   </section>

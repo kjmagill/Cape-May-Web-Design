@@ -191,7 +191,7 @@ const FAQS: { q: string; a: string[] }[] = [
   {
     q: 'Is it really free? What is the catch?',
     a: [
-      'Yes, it is free. You get the score and your top 3 fixes, and you do not owe us anything for them.',
+      'Yes, it is free. You get the score and the fixes that matter most, and you do not owe us anything for them.',
       'The catch is simple, and we will say it plainly: we hope some owners will ask us to do the fixes for them. That is how we would earn money from this.',
       'You can do the fixes yourself, give the report to the person who looks after your website, or hire us.',
     ],
@@ -200,7 +200,7 @@ const FAQS: { q: string; a: string[] }[] = [
     q: 'What exactly do I get?',
     a: [
       'You get a score out of 100, based on 6 things: your Google listing, your reviews, how fast your website loads and works on a phone, how easy it is to call you or ask for a price, the services and towns you name, and how you show up next to similar businesses in our test searches.',
-      'For each part, we show you what we found. You also get the 3 fixes that matter most, in order.',
+      'For each part, we show you what we found. You also get the fixes that matter most, in order.',
     ],
   },
   {
@@ -241,7 +241,7 @@ const FAQS: { q: string; a: string[] }[] = [
   {
     q: 'What does the $247 Fix Sprint include? Will you change anything without asking?',
     a: [
-      'The Fix Sprint costs $247, paid once, for the first 10 local businesses. After that, the regular price is $297, paid once. It covers the top 3 fixes from your report, such as fixing your Google listing, making your phone number easy to tap on a phone, and making it easy to ask you for a price.',
+      'The Fix Sprint costs $247, paid once, for the first 10 local businesses. After that, the regular price is $297, paid once. It covers the biggest fixes from your report, such as fixing your Google listing, making your phone number easy to tap on a phone, and making it easy to ask you for a price.',
       'Before you pay, we agree on exactly what work is included. We will not publish any change your customers can see until you have said yes to it, and we keep a record of your yes.',
     ],
   },
@@ -268,7 +268,7 @@ function Landing({ go }: { go: (v: View, variant?: Variant) => void }) {
   const steps = [
     { icon: <ClipboardDocumentListIcon className="w-6 h-6" />, title: 'Tell us about your business', body: 'Give us your business name, town, and website if you have one. You do not need to give us any passwords.' },
     { icon: <BullseyeIcon className="w-6 h-6" />, title: 'We check you and nearby competitors', body: 'We check your Google listing, reviews, website, and contact options, against 5 to 8 nearby competitors.' },
-    { icon: <ChartTrendingUpIcon className="w-6 h-6" />, title: 'Get your score and top 3 fixes', body: 'Within 2 business days, you get a score out of 100 and the 3 fixes that matter most. We show what we found for each one.' },
+    { icon: <ChartTrendingUpIcon className="w-6 h-6" />, title: 'Get your score and biggest fixes', body: 'Within 2 business days, you get a score out of 100 and the fixes that matter most. We show what we found for each one.' },
   ];
   /* PRICING PROPOSAL, KJ DECISION PENDING (preview only, noindex):
      founding local rate for the first 10 businesses, locked 12 months
@@ -280,13 +280,13 @@ function Landing({ go }: { go: (v: View, variant?: Variant) => void }) {
      are deliberately NOT on the page until KJ decides them. No results
      guarantee, no cancel-anytime guarantee, no social/BrightBean
      promise (client social not cleared). Prices only work with lite
-     scope caps: Sprint top 3 fixes, Monitor about 30 min/month,
+     scope caps: Sprint biggest fixes, Monitor about 30 min/month,
      Growth Care about 90 min/month. See
      app/copy-swarm/PRICING_RECOMMENDATION.md. */
   const plans = [
     {
       name: 'Visibility Fix Sprint', amount: '$247', unit: 'paid once', cta: 'coastal-button', regular: 'Regular price: $297, paid once', badge: 'Start here',
-      outcome: 'Your top 3 fixes, done for you.', points: ['Top 3 fixes from your report', 'Google listing fixes', 'Easy call and price-request fixes'],
+      outcome: 'Your biggest fixes, done for you.', points: ['Biggest fixes from your report', 'Google listing fixes', 'Easy call and price-request fixes'],
     },
     {
       name: 'Local Visibility Monitor', amount: '$69', unit: '/month', cta: 'coastal-secondary', regular: 'Regular price: $89/month', badge: '',
@@ -311,7 +311,7 @@ function Landing({ go }: { go: (v: View, variant?: Variant) => void }) {
           <div className="sv-hero-grid">
             <div className="sv-hero-pitch">
               <h1 id="sv-heading">When customers search Google, do they find you or your <span className="hero-outline">competitor?</span></h1>
-              <p className="sv-lede">Free score out of 100. A real person checks you against 5 to 8 nearby competitors and gives you your top 3 fixes.</p>
+              <p className="sv-lede">Free score out of 100. A real person checks you against 5 to 8 nearby competitors and shows you the fixes that matter most.</p>
               <div className="sv-hero-ctas">
                 <button type="button" className="coastal-button sv-cta" onClick={() => go('entry')}>
                   Request my free score <ArrowRightIcon className="w-4 h-4" />
@@ -567,7 +567,7 @@ function Entry({ go, form, setForm }: { go: (v: View) => void; form: EntryState;
     if (!Object.keys(next).length) go('category');
   };
   return (
-    <FlowShell view="entry" heading="Which business should we check?" subline="Free score plus your top 3 fixes. Not live yet, so nothing typed here is sent or saved." note="4 short questions, then we ask where to send the report.">
+    <FlowShell view="entry" heading="Which business should we check?" subline="Free score plus the fixes that matter most. Not live yet, so nothing typed here is sent or saved." note="4 short questions, then we ask where to send the report.">
       <form onSubmit={submit} noValidate className="sv-form">
         <Field id="sv-business" label="Business name" placeholder="Example: Harborlight Painting Co." autoComplete="organization"
           value={form.business} error={errors.business} onChange={e => setForm({ ...form, business: e.target.value })} />
@@ -707,7 +707,7 @@ function Gate({ go, entry, chip }: { go: (v: View, variant?: Variant) => void; e
           <p><span>What you do</span>{chip || 'Not typed yet'}</p>
           <p><span>Website</span>{entry.noWebsite ? 'No website' : entry.website.trim() || 'Not typed yet'}</p>
         </div>
-        <Field id="sv-email" label="Email address" type="email" placeholder="you@yourbusiness.com" helper="We send your score and top 3 fixes here, within 2 business days." autoComplete="email"
+        <Field id="sv-email" label="Email address" type="email" placeholder="you@yourbusiness.com" helper="We send your score and biggest fixes here, within 2 business days." autoComplete="email"
           value={email} error={error} onChange={e => setEmail(e.target.value)} />
         <Field id="sv-phone" label="Phone number (optional)" type="tel" autoComplete="tel" placeholder="Example: (609) 555-0100"
           helper="Only if you want us to call and go over the report with you. Leave it blank if you prefer email only."
@@ -824,7 +824,7 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
                   </>
                 ) : (
                   <>
-                    <p className="sv-verdict">Customers can find you, but nearby competitors are easier to find or easier to contact. The 3 fixes below are where you are losing the most points.</p>
+                    <p className="sv-verdict">Customers can find you, but nearby competitors are easier to find or easier to contact. The fixes below are where you are losing the most points.</p>
                     <p className="sv-summary">You earned {earnedTotal} of the 100 points. We checked everything, so nothing was left out.</p>
                   </>
                 )}
@@ -847,7 +847,7 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
 
       <section className="studio-section sv-alt sv-sec-fixes" aria-labelledby="sv-fixes">
         <div className="editorial-shell">
-          <h2 id="sv-fixes" className="sv-h2">{variant === 'findings' ? 'First, help us finish checking. Then we rank your fixes.' : 'Fix these 3 first'}</h2>
+          <h2 id="sv-fixes" className="sv-h2">{variant === 'findings' ? 'First, help us finish checking. Then we rank your fixes.' : 'Fix these first'}</h2>
           <p className="sv-note sv-fixes-note">{variant === 'findings'
             ? 'In a real report with no score yet, we do not rank fixes until the missing checks are done. The example fixes below only show what fixes look like.'
             : `In the order we would do them, biggest help first. Together they could earn up to ${fixesTotal} more points. These example fixes are made up.${variant === 'provisional' ? ' The order could change once the missing checks are done.' : ''}`}</p>
@@ -872,7 +872,7 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
             ))}
           </div>
           <div className="sv-fixes-cta">
-            <p>Want these 3 fixes done for you?</p>
+            <p>Want these fixes done for you?</p>
             <p className="sv-terms">{SPRINT_TERMS}</p>
             <div className="sv-cta-row">
               <button type="button" className="coastal-button sv-cta" onClick={() => go('entry')}>
@@ -895,7 +895,7 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
               <div className="sv-comp-grid">
                 <div className="sv-comp-head" aria-hidden="true">
                   <span>Business</span><span>Google star rating</span><span>Number of reviews</span>
-                  <span>In the top 3</span><span>On the first page</span>
+                  <span>In the first 3 results</span><span>On the first page</span>
                 </div>
                 <div className="sv-comp-row">
                   <p className="sv-comp-name">Harborlight Painting Co. <span className="sv-you-pill">You</span></p>
@@ -910,8 +910,8 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
                     <span className="sv-metric-value">38</span>
                   </div>
                   <div className="sv-metric">
-                    <span className="sv-metric-label">In the top 3</span>
-                    <Dots filled={1} label="In the top 3 in 1 of 5 test searches" />
+                    <span className="sv-metric-label">In the first 3 results</span>
+                    <Dots filled={1} label="In the first 3 results in 1 of 5 test searches" />
                     <span className="sv-metric-value">1 of 5 searches</span>
                   </div>
                   <div className="sv-metric">
@@ -933,8 +933,8 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
                     <span className="sv-metric-value">74</span>
                   </div>
                   <div className="sv-metric">
-                    <span className="sv-metric-label">In the top 3</span>
-                    <Dots median filled={3} label="In the top 3 in 3 of 5 test searches" />
+                    <span className="sv-metric-label">In the first 3 results</span>
+                    <Dots median filled={3} label="In the first 3 results in 3 of 5 test searches" />
                     <span className="sv-metric-value">3 of 5 searches</span>
                   </div>
                   <div className="sv-metric">
@@ -1032,8 +1032,8 @@ function Report({ variant, go, goPricing }: { variant: Variant; go: (v: View) =>
         <div className="editorial-shell sv-report-close-grid">
           <div>
             <p className="sv-report-close-line">{variant === 'findings'
-              ? 'Help us finish checking, and your score and top 3 fixes are free.'
-              : `Your top 3 fixes could earn up to ${fixesTotal} more points. Want them done for you?`}</p>
+              ? 'Help us finish checking, and your score and biggest fixes are free.'
+              : `Your biggest fixes could earn up to ${fixesTotal} more points. Want them done for you?`}</p>
             {variant === 'provisional' && <p className="sv-terms">We finish the missing checks as part of your free report, before any paid work is agreed.</p>}
             <p className="sv-terms">{SPRINT_TERMS}{variant === 'findings' ? ' Paid work is only agreed after your full report, never before.' : ''}</p>
           </div>

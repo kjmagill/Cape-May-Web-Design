@@ -73,10 +73,10 @@ export const PAGE_SEO: Record<'home' | 'blog' | 'privacy' | 'terms' | 'shoreVisi
     // Preview copy below stays honest: not live, example report.
     title: 'Shore Visibility Score | Cape May Web Design',
     description:
-      'Free Shore Visibility Score out of 100, checked by a real person against named local competitors, with your top 3 fixes. Not live yet. Example report, made-up business.',
+      'Free Shore Visibility Score out of 100, checked by a real person against local competitors, with your biggest fixes. Not live yet. Example report, made-up business.',
     ogTitle: 'Shore Visibility Score: Can Customers Find You on Google?',
     ogDescription:
-      'A free score out of 100, checked by a real person against nearby competitors, with your top 3 fixes. Not live yet. Example report, made-up business.',
+      'A free score out of 100, checked by a real person against nearby competitors, with the fixes that matter most. Not live yet. Example report, made-up business.',
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/img/projects/shore-visibility-og.jpg`,
     ogImageAlt:

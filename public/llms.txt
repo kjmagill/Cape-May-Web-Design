@@ -11,7 +11,7 @@
 
 ## Shore Visibility Score
 
-- [Shore Visibility Score](https://www.capemaywebdesign.com/shore-visibility): a free score out of 100 for how easily local customers can find and contact a business on Google. A real person checks the Google listing, reviews, phone speed, contact options, services and towns named, and test searches next to similar businesses, then gives the top 3 fixes. No passwords are needed for the free score. Points that cannot be checked are left out, never scored zero. If fewer than 70 of 100 points can be checked, no score is given and the findings are sent instead. Test searches are not an exact Google place. Cape May Web Design does not promise a higher place on Google, more calls, or more revenue. Not live yet: the page currently shows an example report for a made-up business, and nothing typed there is sent or saved.
+- [Shore Visibility Score](https://www.capemaywebdesign.com/shore-visibility): a free score out of 100 for how easily local customers can find and contact a business on Google. A real person checks the Google listing, reviews, phone speed, contact options, services and towns named, and test searches next to similar businesses, then gives the fixes that matter most. No passwords are needed for the free score. Points that cannot be checked are left out, never scored zero. If fewer than 70 of 100 points can be checked, no score is given and the findings are sent instead. Test searches are not an exact Google place. Cape May Web Design does not promise a higher place on Google, more calls, or more revenue. Not live yet: the page currently shows an example report for a made-up business, and nothing typed there is sent or saved.
 
 ## Journal
 
