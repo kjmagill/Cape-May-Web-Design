@@ -1,15 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRightIcon, PhoneIcon } from './icons';
 
-const navLinks = [
+// One array drives desktop nav and the mobile drawer. Shore Visibility sits
+// after Services; its "Free score" note renders in the drawer only.
+const navLinks: { name: string; href: string; note?: string }[] = [
     { name: 'Portfolio', href: '/#portfolio' },
     { name: 'Services', href: '/#services' },
+    { name: 'Shore Visibility', href: '/shore-visibility', note: 'Free score' },
     { name: 'Why Us', href: '/#why-us' },
     { name: 'Testimonials', href: '/#testimonials' },
     { name: 'Blog', href: '/blog' },
 ];
 
-const Header: React.FC = () => {
+const normalizePath = (value: string) => value.replace(/\/$/, '').replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
+
+const Header: React.FC<{ pathname?: string }> = ({ pathname }) => {
+    // pathname is threaded from App for prerender; the effect covers client
+    // renders where no prop was passed. Anchor links never get aria-current.
+    const [currentPath, setCurrentPath] = useState(() => pathname ? normalizePath(pathname) : '');
+    useEffect(() => {
+        if (!pathname) setCurrentPath(normalizePath(window.location.pathname));
+    }, [pathname]);
+    const isCurrent = (href: string) => !href.includes('#') && currentPath === href;
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -69,7 +81,7 @@ const Header: React.FC = () => {
                         <img src="/img/logos/cmwd_logo_w_text.png" alt="Cape May Web Design" className="h-10 xl:h-12 w-auto" />
                     </a>
                     <nav aria-label="Main" className="hidden xl:flex items-center gap-[clamp(1.5rem,2.4vw,2.5rem)] text-[15px]">
-                        {navLinks.map(link => <a key={link.name} href={link.href} className="font-medium text-slate-300 hover:text-cyan-300 transition-colors py-3">{link.name}</a>)}
+                        {navLinks.map(link => <a key={link.name} href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} className={`font-medium hover:text-cyan-300 transition-colors py-3 ${isCurrent(link.href) ? 'text-cyan-300' : 'text-slate-300'}`}>{link.name}</a>)}
                     </nav>
                     <div className="hidden xl:flex items-center gap-6 text-[15px]">
                         <a href="tel:6093006464" className="inline-flex min-h-11 items-center gap-2 text-slate-300 hover:text-white"><PhoneIcon className="w-4 h-4 text-cyan-300" />(609) 300-6464</a>
@@ -86,7 +98,7 @@ const Header: React.FC = () => {
             <div ref={menuRef} id="mobile-menu" role="dialog" aria-label="Navigation" aria-modal="true" aria-hidden={!isMenuOpen} inert={!isMenuOpen} className={`mobile-drawer fixed inset-y-0 right-0 z-50 w-full sm:w-[400px] bg-slate-900 border-l border-slate-700/50 flex flex-col xl:hidden transition-transform duration-200 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <div className="h-20 shrink-0 flex items-center px-6 border-b border-slate-700/50"><span className="text-sm font-medium text-slate-400">Explore Cape May Web Design</span></div>
                 <nav aria-label="Mobile" className="flex-1 min-h-0 overflow-y-auto px-6 py-6">
-                    {navLinks.map((link, index) => <a key={link.name} href={link.href} onClick={closeMenu} className="flex items-center gap-5 py-4 border-b border-slate-700/50 text-2xl font-semibold tracking-tight text-white hover:text-cyan-300"><span className="text-xs font-mono text-cyan-300">0{index + 1}</span>{link.name}</a>)}
+                    {navLinks.map((link, index) => <a key={link.name} href={link.href} onClick={closeMenu} aria-current={isCurrent(link.href) ? 'page' : undefined} className={`flex items-center gap-5 py-4 border-b border-slate-700/50 text-2xl font-semibold tracking-tight hover:text-cyan-300 ${isCurrent(link.href) ? 'text-cyan-300' : 'text-white'}`}><span className="text-xs font-mono text-cyan-300">0{index + 1}</span>{link.name}{link.note && <span className="ml-auto text-[11px] font-medium uppercase tracking-[.1em] text-cyan-300">{link.note}</span>}</a>)}
                     <a href="tel:6093006464" className="inline-flex items-center gap-3 mt-8 py-2 text-slate-300"><PhoneIcon className="w-4 h-4 text-cyan-300" />(609) 300-6464</a>
                     <a href="mailto:kj@capemaywebdesign.com" className="block text-sm text-slate-400 py-2 break-all">kj@capemaywebdesign.com</a>
                 </nav>

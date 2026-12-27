@@ -4,14 +4,11 @@ import React, { useState, useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import { useSeo } from '../hooks/useSeo';
+import { PAGE_SEO } from '../seo';
 import { ArrowLeftIcon } from './icons';
 
 const PrivacyPolicy: React.FC = () => {
-    useSeo({
-        title: 'Privacy Policy | Cape May Web Design',
-        description: 'Read our Privacy Policy to understand how Cape May Web Design collects, uses, and safeguards your personal information.',
-        canonicalUrl: 'https://www.capemaywebdesign.com/privacy'
-    });
+    useSeo(PAGE_SEO.privacy);
 
     const [isLoaded, setIsLoaded] = useState(false);
     useEffect(() => {

@@ -13,6 +13,7 @@ import {
     ClipboardIcon
 } from './icons';
 import { useSeo } from '../hooks/useSeo';
+import { BLOG_POST_SEO, SITE_ORIGIN, ORGANIZATION_ID, PAGE_SEO } from '../seo';
 
 // Helper to calculate reading time dynamically based on word count
 const calculateReadingTime = (post: BlogPost): string => {
@@ -39,34 +40,47 @@ const calculateReadingTime = (post: BlogPost): string => {
 const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
     const post = blogPosts.find(p => p.slug === slug);
     
-    useSeo({
-        title: post ? `${post.title} | Cape May Web Design` : 'Post Not Found | Cape May Web Design',
-        description: post ? post.excerpt : 'The requested blog post could not be found.',
-        keywords: post ? post.tags.join(', ') : '',
-        canonicalUrl: post ? `https://www.capemaywebdesign.com/blog/${post.slug}` : undefined
-    });
+    const postSeo = post ? BLOG_POST_SEO[post.slug] : undefined;
+    useSeo(post && postSeo ? {
+        title: postSeo.title,
+        description: postSeo.description,
+        ogType: 'article',
+        ogImage: postSeo.image,
+        ogImageAlt: postSeo.imageAlt,
+        ogImageWidth: postSeo.imageWidth,
+        ogImageHeight: postSeo.imageHeight,
+        canonicalUrl: `${SITE_ORIGIN}/blog/${post.slug}`,
+        articlePublishedTime: postSeo.publishedTime,
+        articleAuthor: post.author,
+    } : { ...PAGE_SEO.notFound, title: 'Post Not Found | Cape May Web Design' });
 
-    const jsonLd = React.useMemo(() => post ? {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "author": {
-            "@type": "Person",
-            "name": post.author
-        },
-        "datePublished": post.date,
-        "url": post.url,
-        "image": post.imageUrl,
-        "description": post.excerpt,
-        "publisher": {
-            "@type": "Organization",
-            "name": "Cape May Web Design",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.capemaywebdesign.com/img/logos/cmwd_logo.png"
-            }
-        }
-    } : null, [post]);
+    // Prerendered inline schema. Canonical URLs on this site, ISO dates,
+    // absolute images, visible external author, isBasedOn the source article.
+    const jsonLd = post && postSeo ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'BlogPosting',
+                headline: post.title,
+                description: postSeo.description,
+                author: { '@type': 'Person', name: post.author },
+                datePublished: postSeo.publishedTime,
+                url: `${SITE_ORIGIN}/blog/${post.slug}`,
+                mainEntityOfPage: `${SITE_ORIGIN}/blog/${post.slug}`,
+                image: postSeo.image,
+                isBasedOn: post.url,
+                publisher: { '@id': ORGANIZATION_ID },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+                    { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE_ORIGIN}/blog` },
+                    { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_ORIGIN}/blog/${post.slug}` },
+                ],
+            },
+        ],
+    } : null;
 
     const [isLoaded, setIsLoaded] = useState(false);
     const [likes, setLikes] = useState(0);
@@ -161,25 +175,6 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
         );
     }
     
-    useEffect(() => {
-        if (!jsonLd) return;
-        try {
-            const script = document.createElement('script');
-            script.type = 'application/ld+json';
-            script.id = 'blog-post-structured-data';
-            script.innerHTML = JSON.stringify(jsonLd);
-            document.head.appendChild(script);
-
-            return () => {
-                if (script.parentNode) {
-                    script.parentNode.removeChild(script);
-                }
-            };
-        } catch (error) {
-            console.error("Failed to inject BlogPost JSON-LD script:", error);
-        }
-    }, [slug, jsonLd]);
-
     // Dynamically calculate reading time based on actual content
     const computedReadingTime = React.useMemo(() => {
         if (!post) return '1 min read';
@@ -202,8 +197,9 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                 aria-valuemax={100}
             />
 
-            <Header />
+            <Header pathname={`/blog/${slug}`} />
             <main className="pt-32 md:pt-40 pb-24 md:pb-32">
+                {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div 
                         className={`max-w-3xl mx-auto transition-all duration-500 ease-out ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
@@ -359,6 +355,11 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                                     <p className="text-lg md:text-xl text-slate-200/90 font-medium border-l-2 border-cyan-500 pl-4 py-1.5 my-6 leading-relaxed">
                                         {post.excerpt}
                                     </p>
+                                    <p className="text-sm text-slate-400 my-6">
+                                        This page summarizes an article by {post.author}.{' '}
+                                        <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline underline-offset-4">Read the original article</a>{' '}
+                                        for the full piece.
+                                    </p>
                                     
                                     {post.content && post.content.length > 0 ? (
                                         post.content.map((paragraph, index) => (
@@ -471,6 +472,7 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                             <h2 className="mt-5 text-3xl tracking-tight text-white">Want a second look at your site?</h2>
                             <div className="flex flex-wrap items-baseline gap-x-8 gap-y-5">
                                 <a href="/#contact" className="editorial-link">Request a free review <span aria-hidden="true">↗</span></a>
+                                <a href="/shore-visibility" className="editorial-link">Check your Shore Visibility Score <span aria-hidden="true">→</span></a>
                                 <a href="tel:6093006464">(609) 300-6464</a>
                             </div>
                         </aside>

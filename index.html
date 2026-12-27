@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Search Console verification: do not remove. The root DNS TXT record in Cloudflare must also stay. -->
     <meta name="google-site-verification" content="HyzIjxvxdXBKu34kwoLmrhDltppxjJgexGe0FrxxmGQ" />
     <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cape May Web Design | Custom Websites & Brand Identity</title>
+    <!-- Static fallback head: home values from seo.ts (single source of truth).
+         scripts/prerender.mjs rewrites this head per route at build time. -->
+    <title>Web Design in Cape May County, NJ | Cape May Web Design</title>
 
-    <!-- Facebook Domain Verification -->
+    <!-- Facebook Domain Verification: do not remove. -->
     <meta name="facebook-domain-verification" content="ez3mmonw07b8h34yymyr11gn38j5x9" />
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Cape May Web Design: Premier web design, app development, and local SEO services in Cape May County, NJ. We build high-performance websites for businesses in Wildwood, Ocean City, and across South Jersey." />
-    <meta name="keywords" content="Cape May web design, Wildwood NJ web development, Ocean City NJ website design, Cape May County web design, South Jersey app development, local SEO Cape May, web designer Wildwood, website developer Cape May Court House, South Jersey digital marketing" />
+    <meta name="description" content="Custom websites, brand identity, and local SEO for Cape May County and South Jersey businesses. Built to help customers find you, choose you, and get in touch." />
     <link rel="canonical" href="https://www.capemaywebdesign.com/" />
 
     <!-- Favicon and App Icons -->
@@ -22,8 +23,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/img/logos/cmwd_logo.png">
 
     <!-- Open Graph Meta Tags (for social sharing) -->
-    <meta property="og:title" content="Cape May Web Design | Custom Websites & Brand Identity" />
-    <meta property="og:description" content="Strategic, performance-driven websites and brand identities that deliver measurable results and fuel your business growth." />
+    <meta property="og:title" content="Cape May Web Design: Custom Websites for South Jersey" />
+    <meta property="og:description" content="Custom websites, brand identity, and local SEO for businesses in Cape May County and South Jersey." />
     <meta property="og:url" content="https://www.capemaywebdesign.com/" />
     <meta property="og:site_name" content="Cape May Web Design" />
     <meta property="og:type" content="website" />
@@ -31,17 +32,15 @@
     <meta property="og:image" content="https://www.capemaywebdesign.com/img/projects/og.jpg" />
     <meta property="og:image:secure_url" content="https://www.capemaywebdesign.com/img/projects/og.jpg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Social media preview for Cape May Web Design, featuring the logo and slogan: More Than a Website. A Growth Engine." />
-    <meta property="fb:app_id" content="966242223397117" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Aerial night view of a lighthouse shining its beam over a curved shoreline with houses and ponds." />
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@capemaywebdesign" />
-    <meta name="twitter:title" content="Cape May Web Design | Custom Websites & Brand Identity" />
-    <meta name="twitter:description" content="Strategic, performance-driven websites and branding that deliver measurable results." />
+    <meta name="twitter:title" content="Cape May Web Design: Custom Websites for South Jersey" />
+    <meta name="twitter:description" content="Custom websites, brand identity, and local SEO for businesses in Cape May County and South Jersey." />
     <meta name="twitter:image" content="https://www.capemaywebdesign.com/img/projects/og.jpg" />
-    <meta name="twitter:image:alt" content="Social media preview for Cape May Web Design, featuring the logo and slogan: More Than a Website. A Growth Engine." />
+    <meta name="twitter:image:alt" content="Aerial night view of a lighthouse shining its beam over a curved shoreline with houses and ponds." />
 
     <!-- Theme Color for browsers -->
     <meta name="theme-color" content="#06b6d4">
@@ -98,130 +97,58 @@
         background-size: 2rem 2rem;
       }
     </style>
-    
-    <!-- Embedded SEO Metadata -->
-    <script id="seo-metadata" type="application/json">
-    {
-      "name": "Cape May Web Design",
-      "description": "Premier web design and local SEO services in Cape May County, NJ.",
-      "pageTitle": "Cape May Web Design | Custom Websites & App Development NJ",
-      "pageDescription": "Cape May Web Design builds high-performance websites and custom apps for businesses in Cape May County, Wildwood, Ocean City, and South Jersey. Drive leads with local SEO.",
-      "keywords": "Cape May web design, Wildwood NJ web development, Ocean City NJ website design, local SEO Cape May, South Jersey app development",
-      "ogImage": "https://www.capemaywebdesign.com/img/projects/og.jpg",
-      "twitterImage": "https://www.capemaywebdesign.com/img/projects/og.jpg",
-      "canonicalUrl": "https://www.capemaywebdesign.com/"
-    }
-    </script>
 
-    <!-- Initial SEO Metadata Loader -->
-    <script>
-      (function() {
-        function updateTag(selector, attribute, value) {
-            if (value === undefined || value === null) return;
-            try {
-                const element = document.querySelector(selector);
-                if (element) {
-                    element.setAttribute(attribute, value);
-                }
-            } catch (e) {
-                console.error(`Failed to update tag with selector: ${selector}`, e);
-            }
-        }
-
-        try {
-            const metadataElement = document.getElementById('seo-metadata');
-            if (!metadataElement) throw new Error('SEO metadata script tag not found.');
-            
-            const data = JSON.parse(metadataElement.textContent || '{}');
-
-            if (data.pageTitle) document.title = data.pageTitle;
-            updateTag('meta[name="description"]', 'content', data.pageDescription);
-            updateTag('meta[name="keywords"]', 'content', data.keywords);
-            updateTag('link[rel="canonical"]', 'href', data.canonicalUrl);
-            updateTag('meta[property="og:title"]', 'content', data.pageTitle);
-            updateTag('meta[property="og:description"]', 'content', data.pageDescription);
-            updateTag('meta[property="og:image"]', 'content', data.ogImage);
-            updateTag('meta[property="og:url"]', 'content', data.canonicalUrl);
-            updateTag('meta[name="twitter:title"]', 'content', data.pageTitle);
-            updateTag('meta[name="twitter:description"]', 'content', data.pageDescription);
-            updateTag('meta[name="twitter:image"]', 'content', data.twitterImage);
-        } catch (error) {
-            console.error('Failed to load initial SEO metadata:', error);
-        }
-      })();
-    </script>
-
-    <!-- JSON-LD Structured Data -->
+    <!-- JSON-LD Structured Data: homepage only. Prerender strips this graph
+         from every other route; those pages render their own inline schema.
+         Values match visible copy only: no site-search action (there is
+         no site search), no address, hours, or price range (not shown). -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["ProfessionalService", "LocalBusiness", "InternetMarketingService"],
+          "@type": "ProfessionalService",
           "@id": "https://www.capemaywebdesign.com/#organization",
           "name": "Cape May Web Design",
           "url": "https://www.capemaywebdesign.com/",
           "logo": "https://www.capemaywebdesign.com/img/logos/cmwd_logo.png",
           "image": "https://www.capemaywebdesign.com/img/projects/og.jpg",
-          "description": "Cape May Web Design builds strategic, performance-driven websites and powerful brand identities for local businesses in South Jersey.",
+          "description": "Custom websites, brand identity, and local SEO for businesses in Cape May County and South Jersey.",
           "slogan": "More Than a Website. A Growth Engine.",
           "telephone": "+1-609-300-6464",
           "email": "kj@capemaywebdesign.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Cape May",
-            "addressRegion": "NJ",
-            "postalCode": "08204",
-            "addressCountry": "US"
-          },
-          "openingHours": "Mo-Fr 09:00-17:00",
-          "priceRange": "$$",
           "areaServed": [
             {
               "@type": "AdministrativeArea",
               "name": "Cape May County"
             },
             {
-              "@type": "City",
-              "name": "Wildwood"
+              "@type": "AdministrativeArea",
+              "name": "Atlantic County"
             },
             {
-              "@type": "City",
-              "name": "Ocean City"
-            },
-            {
-              "@type": "City",
-              "name": "Cape May Court House"
-            },
-            {
-              "@type": "City",
-              "name": "Sea Isle City"
-            },
-            {
-              "@type": "City",
-              "name": "Avalon"
-            },
-            {
-              "@type": "City",
-              "name": "Stone Harbor"
+              "@type": "AdministrativeArea",
+              "name": "South Jersey"
             }
           ],
           "knowsAbout": [
             "Web Design",
-            "Web Development",
+            "Brand Identity",
             "Local SEO",
-            "Mobile App Development",
-            "Digital Marketing",
-            "Brand Identity"
+            "AI Assistants",
+            "Business Automation"
           ],
           "sameAs": [
             "https://www.facebook.com/capemaywebdesign",
+            "https://www.instagram.com/capemaywebdesign",
+            "https://www.threads.net/@capemaywebdesign",
+            "https://www.youtube.com/@CapeMayWebDesign",
             "https://www.linkedin.com/company/capemaywebdesign",
             "https://github.com/Cape-May-Web-Design"
           ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Web Design & Brand Identity Services",
+            "name": "Cape May Web Design Services",
             "itemListElement": [
               {
                 "@type": "Offer",
@@ -229,11 +156,15 @@
                   "@type": "Service",
                   "@id": "https://www.capemaywebdesign.com/#service-web-design",
                   "name": "Custom Website Design",
-                  "description": "We create stunning, responsive websites tailored to your unique brand, designed to captivate visitors and convert them into loyal customers.",
+                  "description": "We design fast, mobile-friendly sites that help customers compare services, book a visit or request a quote.",
                   "serviceType": "Web Design",
-                  "provider": { "@id": "https://www.capemaywebdesign.com/#organization" },
-                  "areaServed": { "@type": "AdministrativeArea", "name": "Cape May County" },
-                  "serviceOutput": { "@type": "WebSite" }
+                  "provider": {
+                    "@id": "https://www.capemaywebdesign.com/#organization"
+                  },
+                  "areaServed": {
+                    "@type": "AdministrativeArea",
+                    "name": "Cape May County"
+                  }
                 }
               },
               {
@@ -242,10 +173,15 @@
                   "@type": "Service",
                   "@id": "https://www.capemaywebdesign.com/#service-branding",
                   "name": "Brand Strategy & Identity",
-                  "description": "We craft cohesive brand identities that tell your story. From logo development to strategic positioning, we ensure your business makes a lasting impact.",
+                  "description": "We create a logo, color palette and type system that make your business recognizable from your storefront to your website.",
                   "serviceType": "Brand Strategy",
-                  "provider": { "@id": "https://www.capemaywebdesign.com/#organization" },
-                  "areaServed": { "@type": "AdministrativeArea", "name": "Cape May County" }
+                  "provider": {
+                    "@id": "https://www.capemaywebdesign.com/#organization"
+                  },
+                  "areaServed": {
+                    "@type": "AdministrativeArea",
+                    "name": "Cape May County"
+                  }
                 }
               },
               {
@@ -253,24 +189,33 @@
                 "itemOffered": {
                   "@type": "Service",
                   "@id": "https://www.capemaywebdesign.com/#service-seo",
-                  "name": "Targeted SEO & Marketing",
-                  "description": "Increase your online visibility and attract more customers. Our proven SEO and marketing strategies are designed to deliver qualified traffic.",
+                  "name": "Local SEO & Marketing",
+                  "description": "We refine your Google Business Profile and write service pages around what people search for in the towns you serve.",
                   "serviceType": "Search Engine Optimization",
-                  "provider": { "@id": "https://www.capemaywebdesign.com/#organization" },
-                  "areaServed": { "@type": "AdministrativeArea", "name": "Cape May County" }
+                  "provider": {
+                    "@id": "https://www.capemaywebdesign.com/#organization"
+                  },
+                  "areaServed": {
+                    "@type": "AdministrativeArea",
+                    "name": "Cape May County"
+                  }
                 }
               },
-               {
+              {
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
                   "@id": "https://www.capemaywebdesign.com/#service-apps",
-                  "name": "Custom Apps & Automations",
-                  "description": "Gain a competitive edge with custom software. We build applications and automation tools to streamline processes and boost efficiency.",
-                  "serviceType": "Software Development",
-                  "provider": { "@id": "https://www.capemaywebdesign.com/#organization" },
-                  "areaServed": { "@type": "AdministrativeArea", "name": "Cape May County" },
-                  "serviceOutput": { "@type": "SoftwareApplication" }
+                  "name": "AI & Business Automation",
+                  "description": "We build AI assistants that answer common questions and book appointments after hours. We also connect the apps you use so a new quote request can update your customer records and alert your team.",
+                  "serviceType": "AI & Smart Automation",
+                  "provider": {
+                    "@id": "https://www.capemaywebdesign.com/#organization"
+                  },
+                  "areaServed": {
+                    "@type": "AdministrativeArea",
+                    "name": "Cape May County"
+                  }
                 }
               }
             ]
@@ -281,19 +226,11 @@
           "@id": "https://www.capemaywebdesign.com/#website",
           "url": "https://www.capemaywebdesign.com/",
           "name": "Cape May Web Design",
-          "description": "Strategic, performance-driven web design and brand identity services.",
+          "description": "Custom websites, brand identity, and local SEO for businesses in Cape May County and South Jersey.",
           "publisher": {
             "@id": "https://www.capemaywebdesign.com/#organization"
           },
-          "inLanguage": "en-US",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://www.capemaywebdesign.com/?s={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
+          "inLanguage": "en-US"
         }
       ]
     }

@@ -1,5 +1,5 @@
 
-import React, { useEffect } from 'react';
+import React from 'react';
 
 const SERVICES_DATA = [
     {
@@ -29,47 +29,8 @@ const SERVICES_DATA = [
 ];
 
 const Services: React.FC = () => {
-    useEffect(() => {
-        const structuredData = {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "Web Design Services",
-            "itemListElement": SERVICES_DATA.map((service, index) => ({
-                "@type": "ListItem",
-                "position": index + 1,
-                "item": {
-                    "@type": "Service",
-                    "@id": `https://www.capemaywebdesign.com/#${service.id}`,
-                    "name": service.title,
-                    "description": service.description,
-                    "serviceType": service.serviceType,
-                    "provider": {
-                        "@id": "https://www.capemaywebdesign.com/#organization"
-                    },
-                    "areaServed": {
-                        "@type": "AdministrativeArea",
-                        "name": "Cape May County"
-                    }
-                }
-            }))
-        };
-
-        try {
-            const script = document.createElement('script');
-            script.type = 'application/ld+json';
-            script.id = 'services-structured-data';
-            script.innerHTML = JSON.stringify(structuredData);
-            document.head.appendChild(script);
-
-            return () => {
-                if (script.parentNode) {
-                    script.parentNode.removeChild(script);
-                }
-            };
-        } catch (error) {
-            console.error("Failed to inject Services JSON-LD script:", error);
-        }
-    }, []);
+    // Service schema lives once, in the homepage JSON-LD graph in index.html,
+    // with these exact visible names and descriptions. No client injection.
 
 
     return (
@@ -87,6 +48,9 @@ const Services: React.FC = () => {
                             <span aria-hidden="true" className="editorial-label">0{index + 1}</span>
                             <h3>{service.title}</h3>
                             <p>{service.description}</p>
+                            {service.id === 'service-seo' && (
+                                <a href="/shore-visibility" className="editorial-link svf-service-link">Check your free Shore Visibility Score <span aria-hidden="true">→</span></a>
+                            )}
                         </article>
                     ))}
                 </div>

@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/shore-visibility/index.html",
+      "destination": "/shore-visibility",
+      "permanent": true
+    },
+    {
       "source": "/blog/index.html",
       "destination": "/blog",
       "permanent": true

@@ -22,7 +22,7 @@ const reasons = [
 const WhyChooseUs: React.FC = () => (
     <section id="why-us" className="local-advantage" aria-labelledby="why-us-heading">
         <div className="editorial-shell">
-            <p className="editorial-label">03 / Why us</p>
+            <p className="editorial-label">04 / Why us</p>
             <h2 id="why-us-heading">The local advantage.</h2>
             <div className="local-reasons">
                 {reasons.map(({ Icon, title, description }) => (

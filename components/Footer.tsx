@@ -32,11 +32,16 @@ const Footer: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                    <div className="footer-links">
+                    <nav aria-label="Explore" className="footer-links footer-explore">
+                        <a href="/#portfolio">Portfolio</a>
+                        <a href="/#services">Services</a>
+                        <a href="/shore-visibility">Free Shore Visibility Score</a>
+                        <a href="/blog">Blog</a>
+                        <span aria-hidden="true" className="footer-social-break" />
                         <a href="https://www.facebook.com/capemaywebdesign">Facebook</a>
                         <a href="https://www.linkedin.com/company/capemaywebdesign">LinkedIn</a>
                         <a href="https://github.com/Cape-May-Web-Design">GitHub</a>
-                    </div>
+                    </nav>
                 </div>
                 <div className="footer-line">
                     <p>© {new Date().getFullYear()} Cape May Web Design</p>

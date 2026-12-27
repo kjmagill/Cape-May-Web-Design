@@ -17,7 +17,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'local-seo-what-it-is-and-why-you-need-it',
     title: 'Local SEO: What It Is, Why You Need It, And How To Get Started',
-    excerpt: 'Master local SEO to dominate your local market. This guide covers what it is, why it\'s essential for your business, and the first steps to getting started.',
+    // Excerpt matches the meta description in seo.ts (BLOG_POST_SEO).
+    excerpt: 'What local SEO is, why it matters, and the first steps: your Google Business Profile, reviews, and clear services and towns on your website.',
     author: 'crowdspring',
     date: 'July 15, 2024',
     imageUrl: '/img/blog/local-SEO.webp',
@@ -26,7 +27,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: '6 min read',
     content: [
       "In today's digital landscape, local search has become the lifeblood of small-to-medium businesses. When customers in your community are searching for your services, they turn to Google. Local SEO is the process of optimizing your online presence to attract more business from relevant local searches. These searches take place on Google and other search engines.",
-      "Why is Local SEO so critical? Over 46% of all Google searches have a 'local intent.' This means nearly half of the billions of daily searches are users seeking nearby stores, plumbers, lawyers, or designers. If your business isn't optimized for local search, you are practically invisible to a massive segment of active, high-intent buyers in Cape May and surrounding South Jersey areas.",
+      "Why is Local SEO so critical? When customers in your community search for a nearby store, plumber, lawyer, or designer, Google shows local results first. If your business is not set up for local search, those customers may never see you in Cape May and surrounding South Jersey areas.",
       "To get started, the absolute first step is claiming and optimizing your Google Business Profile (formerly Google My Business). This is your free merchant listing that powers Google Maps and local 3-pack search results. Ensure your Business Name, Address, and Phone Number (NAP) are 100% consistent across the entire web. Even minor discrepancies can dilute Google's confidence in your location data.",
       "Next, focus on reviews. Positive customer feedback is one of the most powerful local ranking signals. Build a systematic process to ask happy clients for reviews immediately after service delivery. Be sure to reply to every review, thanking clients and incorporating target local keywords naturally.",
       "Finally, optimize your website's on-page elements. Ensure your homepage meta tags, headers, and footer explicitly reference your primary service locations. Creating localized landing pages for separate neighborhoods can dramatically broaden your reach and solidify your authority in the regional search market."
@@ -35,7 +36,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-improve-your-local-seo',
     title: 'How To Improve Your Local SEO',
-    excerpt: 'Elevate your local search rankings with these actionable strategies. This deep dive covers everything from Google Business Profile optimization to building local citations.',
+    excerpt: 'Practical ways to improve local SEO: Google Business Profile details, consistent listings, local content, phone friendly pages, and structured data.',
     author: 'Mordy Oberstein',
     date: 'June 19, 2024',
     imageUrl: '/img/blog/google-ranking.png',
@@ -53,7 +54,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-build-an-online-presence-for-small-business',
     title: 'How to Build An Online Presence For Small Businesses',
-    excerpt: 'Discover the essential steps to building a powerful online presence. Learn how to leverage your website, social media, and more to attract and engage customers.',
+    excerpt: 'The basics of a strong online presence for a small business: a clear website, consistent branding, the right social channels, and steady reviews.',
     author: 'Ryan Shelley',
     date: 'February 23, 2024',
     imageUrl: '/img/blog/online-presence.jpg',

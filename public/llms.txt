@@ -1,0 +1,34 @@
+# Cape May Web Design
+
+> Cape May Web Design is a web design studio serving Cape May County and South Jersey, New Jersey. It builds custom websites and brand identities, helps local businesses get found on Google, and builds AI assistants and automations for small businesses. Contact: (609) 300-6464, kj@capemaywebdesign.com.
+
+## Services
+
+- Custom Website Design: fast, mobile friendly websites that help customers compare services, book a visit, or request a quote.
+- Brand Strategy & Identity: logo, color palette, and type system that make a business recognizable from storefront to website.
+- Local SEO & Marketing: Google Business Profile refinement and service pages written around what people search for in the towns a business serves.
+- AI & Business Automation: AI assistants that answer common questions and book appointments after hours, plus connections between the apps a business already uses.
+
+## Shore Visibility Score
+
+- [Shore Visibility Score](https://www.capemaywebdesign.com/shore-visibility): a free score out of 100 for how easily local customers can find and contact a business on Google. A real person checks the Google listing, reviews, phone speed, contact options, services and towns named, and test searches next to similar businesses, then gives the top 3 fixes. No passwords are needed for the free score. Points that cannot be checked are left out, never scored zero. If fewer than 70 of 100 points can be checked, no score is given and the findings are sent instead. Test searches are not an exact Google place. Cape May Web Design does not promise a higher place on Google, more calls, or more revenue. Not live yet: the page currently shows an example report for a made-up business, and nothing typed there is sent or saved.
+
+## Journal
+
+- [Web Design and Local SEO Journal](https://www.capemaywebdesign.com/blog): plain advice on websites, Google listings, reviews, and local SEO for small businesses in Cape May County and South Jersey.
+- [Local SEO for Small Businesses: A Plain Guide](https://www.capemaywebdesign.com/blog/local-seo-what-it-is-and-why-you-need-it)
+- [How to Improve Your Local SEO](https://www.capemaywebdesign.com/blog/how-to-improve-your-local-seo)
+- [How to Build an Online Presence](https://www.capemaywebdesign.com/blog/how-to-build-an-online-presence-for-small-business)
+
+## Pages
+
+- [Home](https://www.capemaywebdesign.com/)
+- [Privacy Policy](https://www.capemaywebdesign.com/privacy)
+- [Terms of Service](https://www.capemaywebdesign.com/terms)
+
+## Facts for accurate answers
+
+- Service area: Cape May County and South Jersey, New Jersey. Remote work is available.
+- Typical custom website timeline: two to four weeks. A shop, booking system, or custom app can take six to eight weeks or longer. Schedule is agreed before work begins.
+- Ownership: after final payment, the client owns the custom code, designs, and copy created for them. Third party tools and licensed assets have their own terms.
+- No ranking, calls, or revenue guarantees are made.

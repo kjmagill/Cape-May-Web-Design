@@ -35,7 +35,7 @@ npm run preview
 
 The build prerenders every sitemap route into HTML. Vercel serves these with clean URLs. Unknown paths receive the custom `404.html` and a 404 status. Do not restore a catch-all homepage rewrite.
 
-Metadata comes from the same `useSeo` calls used in the browser. React hydrates generated pages; development creates a client root when no prerendered markup exists.
+Metadata has one source: `seo.ts`, read by each route's `useSeo` call and written into the static head by `scripts/prerender.mjs` (the only head template is `index.html`). `public/llms.txt` mirrors the sitemap routes and must be updated with them. Shore Visibility is prepared in nav, footer, homepage, sitemap, and llms.txt but stays `noindex` with not-live copy until KJ approves public launch; do not deploy that state to production. React hydrates generated pages; development creates a client root when no prerendered markup exists.
 
 Add new public routes to `scripts/render.tsx` and the sitemap generator in `vite.config.ts`. SEO checks verify rendered content and canonical URLs. Check the production browser preview for hydration errors after render-time changes.
 

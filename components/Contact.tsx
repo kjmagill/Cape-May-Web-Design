@@ -234,7 +234,7 @@ const Contact: React.FC = () => {
         <section id="contact" className="studio-section inquiry" aria-labelledby="contact-heading">
             <div className="editorial-shell studio-split">
                 <div>
-                    <p className="editorial-label">08 / Contact</p>
+                    <p className="editorial-label">09 / Contact</p>
                     <h2 id="contact-heading">What are you<br />working on?</h2>
                     <p className="inquiry-note">Tell us a little about your business and what you’d like to change. We’ll follow up with questions and a free quote.</p>
                     <a href="tel:6093006464" className="inline-flex items-center min-h-11">(609) 300-6464</a>

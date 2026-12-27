@@ -5,13 +5,10 @@ import Header from './Header';
 import Footer from './Footer';
 import { ArrowLeftIcon } from './icons';
 import { useSeo } from '../hooks/useSeo';
+import { PAGE_SEO } from '../seo';
 
 const TermsOfService: React.FC = () => {
-    useSeo({
-        title: 'Terms of Service | Cape May Web Design',
-        description: 'Review the terms of service for using the Cape May Web Design website and services.',
-        canonicalUrl: 'https://www.capemaywebdesign.com/terms'
-    });
+    useSeo(PAGE_SEO.terms);
     
     const [isLoaded, setIsLoaded] = useState(false);
     useEffect(() => {
@@ -28,7 +25,6 @@ const TermsOfService: React.FC = () => {
                         className={`reading-page max-w-3xl mx-auto transition-all duration-700 ease-out ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
                     >
                         <h1 className="text-4xl font-extrabold text-white mb-6">Terms of Service</h1>
-                        <p className="mb-4">Last updated: {new Date().toLocaleDateString()}</p>
                         
                         <h2 className="text-2xl font-bold text-white mt-8 mb-4">1. Agreement to Terms</h2>
                         <p className="mb-4 leading-relaxed">

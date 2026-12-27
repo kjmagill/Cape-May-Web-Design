@@ -25,7 +25,7 @@ export default function Testimonials() {
     return (
         <section id="testimonials" className="studio-section client-voices" aria-labelledby="testimonials-heading">
             <div className="editorial-shell studio-split">
-                <h2 className="editorial-label" id="testimonials-heading">05 / Client notes</h2>
+                <h2 className="editorial-label" id="testimonials-heading">06 / Client notes</h2>
                 <figure aria-live="polite" aria-atomic="true">
                     <blockquote>“{quote}”</blockquote>
                     <figcaption>{name}<span>{company}</span></figcaption>

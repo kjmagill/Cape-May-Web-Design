@@ -6,7 +6,7 @@ const questions = [
     ['Can I make updates myself?', 'Yes. We show you how to change text and photos. For frequent changes to menus, prices or seasonal hours, we can build an editor around those tasks.', 3],
     ['Who owns the finished site?', 'After final payment, you own the custom code, designs and copy we create for you. We hand over access to the project files. Third-party tools and licensed assets have their own terms.', 3],
     ['Can you integrate third-party services into my website?', 'Yes. We can connect your site to the services you already use, including specialized software for your industry. For example, a restaurant could update its menu in one place and have the changes appear on its website. We can also build custom connections when there’s no ready-made option.', 1],
-    ['Can you help people find us on Google?', 'We work on your Google Business Profile, service descriptions and location pages so people can see what you offer and where you work.', 2],
+    ['Can you help people find us on Google?', 'We work on your Google Business Profile, service descriptions and location pages so people can see what you offer and where you work. You can also request a free Shore Visibility Score to see how your listing, reviews, and website stack up against nearby competitors.', 2],
     ['Can you design our logo and write the copy?', 'Yes. We can develop a visual identity and write your pages, or work with the brand and material you already have.', 2],
     ['Do you start with a template?', 'We design and code the layout around your business, your photographs and the tasks your customers need to complete.', 1],
     ['Are phones and tablets included?', 'Yes. We check layouts, menus, forms and booking steps at phone, tablet and desktop sizes.', 1],
@@ -33,7 +33,7 @@ export default function FAQ() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             <div className="editorial-shell studio-split">
                 <div>
-                    <p className="editorial-label">06 / FAQ</p>
+                    <p className="editorial-label">07 / FAQ</p>
                     <h2 id="faq-heading">Before we start.</h2>
                     <a href="#contact" className="editorial-link">Ask a question <span aria-hidden="true">↘</span></a>
                 </div>
@@ -44,7 +44,9 @@ export default function FAQ() {
                             {topics.map((label, i) => <option key={label} value={i}>{label}</option>)}
                         </select>
                     </div>
-                    {matches.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+                    {matches.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a.includes('request a free Shore Visibility Score')
+                        ? <>{a.split('request a free Shore Visibility Score')[0]}<a href="/shore-visibility" className="text-cyan-300 underline underline-offset-4">request a free Shore Visibility Score</a>{a.split('request a free Shore Visibility Score')[1]}</>
+                        : a}</p></details>)}
                     {!matches.length && <p role="status">No matching questions. <button className="text-cyan-300 underline" onClick={() => { setQuery(''); setTopic(0); }}>Clear filters</button></p>}
                 </div>
             </div>

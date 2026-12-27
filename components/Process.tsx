@@ -11,7 +11,7 @@ export default function Process() {
     return (
         <section id="process" className="studio-section" aria-labelledby="process-heading">
             <div className="editorial-shell">
-                <p className="editorial-label">04 / Process</p>
+                <p className="editorial-label">05 / Process</p>
                 <h2 id="process-heading">From first call to launch.</h2>
                 <ol className="project-steps">
                     {steps.map(([title, text], i) => (
