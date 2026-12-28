@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
         <footer className="studio-footer">
             <div className="editorial-shell">
                 <div className="footer-line">
-                    <a href="/" aria-label="Cape May Web Design - Home"><img src="/img/logos/cmwd_logo_w_text.png" alt="" className="h-11" /></a>
+                    <a href="/" aria-label="Cape May Web Design - Home"><img src="/img/logos/cmwd_logo_w_text.png" alt="" width="1080" height="298" className="h-11 w-auto" /></a>
                     <div>
                         <a href="tel:6093006464">(609) 300-6464</a>
                         <div className="email-line">

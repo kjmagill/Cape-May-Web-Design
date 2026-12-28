@@ -28,12 +28,6 @@ const LandingPage: React.FC<{ pathname?: string }> = ({ pathname }) => {
 
   return (
     <div className="bg-slate-900 min-h-screen">
-      <a 
-        href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-cyan-500 focus:text-white focus:font-bold focus:rounded-full focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
-      >
-        Skip to main content
-      </a>
       <Header pathname={pathname} />
       <main id="main-content">
         <Hero />
@@ -112,7 +106,7 @@ const App: React.FC<{ pathname?: string }> = ({ pathname }) => {
 
 function NotFound({ pathname }: { pathname?: string }) {
   useSeo(PAGE_SEO.notFound);
-  return <><Header pathname={pathname} /><main className="min-h-screen bg-slate-900 px-6 pt-40 pb-20 text-center text-white"><h1 className="text-4xl font-bold">Page not found</h1><p className="mt-6 mb-8">The page may have moved, or the address may be incorrect.</p><a href="/#services" className="text-cyan-300 underline">Explore our services</a><span> · </span><a href="/shore-visibility" className="text-cyan-300 underline">Check your Shore Visibility Score</a><span> · </span><a href="/#contact" className="text-cyan-300 underline">Contact us</a></main><Footer /></>;
+  return <><Header pathname={pathname} /><main id="main-content" className="min-h-screen bg-slate-900 px-6 pt-40 pb-20 text-center text-white"><h1 className="text-4xl font-bold">Page not found</h1><p className="mt-6 mb-8">The page may have moved, or the address may be incorrect.</p><a href="/#services" className="text-cyan-300 underline">Explore our services</a><span> · </span><a href="/shore-visibility" className="text-cyan-300 underline">Check your Shore Visibility Score</a><span> · </span><a href="/#contact" className="text-cyan-300 underline">Contact us</a></main><Footer /></>;
 }
 
 export default App;

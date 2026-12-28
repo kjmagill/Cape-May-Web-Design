@@ -75,10 +75,11 @@ const Header: React.FC<{ pathname?: string }> = ({ pathname }) => {
 
     return (
         <>
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-cyan-700 focus:text-white focus:font-bold focus:rounded-full focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white">Skip to main content</a>
             <header className={`site-header fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 ${isScrolled ? 'bg-slate-900/95 backdrop-blur-md border-slate-700/50' : 'bg-slate-900/80 border-transparent'}`}>
                 <div className="editorial-shell h-20 xl:h-24 flex items-center justify-between gap-6">
                     <a href="/" aria-label="Cape May Web Design - Home" className="shrink-0 rounded-md">
-                        <img src="/img/logos/cmwd_logo_w_text.png" alt="Cape May Web Design" className="h-10 xl:h-12 w-auto" />
+                        <img src="/img/logos/cmwd_logo_w_text.png" alt="Cape May Web Design" width="1080" height="298" className="h-10 xl:h-12 w-auto" />
                     </a>
                     <nav aria-label="Main" className="hidden xl:flex items-center gap-[clamp(1.5rem,2.4vw,2.5rem)] text-[15px]">
                         {navLinks.map(link => <a key={link.name} href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} className={`font-medium hover:text-cyan-300 transition-colors py-3 ${isCurrent(link.href) ? 'text-cyan-300' : 'text-slate-300'}`}>{link.name}</a>)}

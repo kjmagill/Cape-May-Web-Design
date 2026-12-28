@@ -156,7 +156,7 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
         return (
              <div className="bg-slate-900 min-h-screen text-slate-300">
                 <Header />
-                <main className="pt-24 md:pt-32 pb-16 md:pb-20">
+                <main id="main-content" className="pt-24 md:pt-32 pb-16 md:pb-20">
                     <div className="container mx-auto px-6 text-center">
                         <h1 className="text-4xl font-extrabold text-white mb-6">Post Not Found</h1>
                         <p className="text-slate-400 mb-8">Sorry, we couldn't find the blog post you were looking for.</p>
@@ -198,7 +198,7 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
             />
 
             <Header pathname={`/blog/${slug}`} />
-            <main className="pt-32 md:pt-40 pb-24 md:pb-32">
+            <main id="main-content" className="pt-32 md:pt-40 pb-24 md:pb-32">
                 {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div 
@@ -343,9 +343,12 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                                 
                                 {/* Featured Header Image */}
                                 <div className="aspect-[21/9] w-full rounded-2xl overflow-hidden mb-10 border border-slate-800/80 bg-slate-950">
-                                    <img 
-                                        src={post.imageUrl} 
-                                        alt={post.title} 
+                                    <img
+                                        src={post.imageUrl}
+                                        alt={post.title}
+                                        width={postSeo?.imageWidth ?? 1280}
+                                        height={postSeo?.imageHeight ?? 720}
+                                        loading="eager"
                                         className="object-cover w-full h-full"
                                         referrerPolicy="no-referrer"
                                     />

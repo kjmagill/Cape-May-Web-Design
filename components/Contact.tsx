@@ -244,7 +244,7 @@ const Contact: React.FC = () => {
                             {copied ? <CheckIcon className="size-4" /> : <ClipboardIcon className="size-4" />}
                         </button>
                     </div>
-                    <img className="cape-light" src="/cape-light.svg" alt="" width="540" height="240" loading="lazy" />
+                    <img className="cape-light" src="/cape-light.svg" alt="" width="540" height="240" loading="eager" decoding="async" />
                 </div>
                 <div id="contact-form" className="contact-form-panel">
                     <h3 className="text-2xl font-medium tracking-tight text-white mb-2">Request a quote</h3>

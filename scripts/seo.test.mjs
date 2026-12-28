@@ -248,3 +248,16 @@ test('homepage eyebrows run 01 to 09 in order', () => {
     '05 / Process', '06 / Client notes', '07 / FAQ', '08 / Journal', '09 / Contact',
   ]);
 });
+
+test('skip link, main landmark, fail-safe media, no Top 3 phrasing', () => {
+  for (const [url, html] of allPages) {
+    assert.equal([...html.matchAll(/Skip to main content/g)].length, 1, `one skip link: ${url}`);
+    assert.ok(html.includes('id="main-content"'), `main id: ${url}`);
+    assert.ok(!/cape-light\.svg"[^>]*loading="lazy"/.test(html), `lighthouse not lazy: ${url}`);
+    assert.ok(!/top\s*3|top three|3 fixes/i.test(html), `no Top 3 phrasing: ${url}`);
+    for (const img of html.matchAll(/<img[^>]*cmwd_logo_w_text\.png[^>]*>/g)) {
+      assert.match(img[0], /width="1080"/, `logo width: ${url}`);
+      assert.match(img[0], /height="298"/, `logo height: ${url}`);
+    }
+  }
+});

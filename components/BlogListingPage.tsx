@@ -35,7 +35,7 @@ const BlogListingPage: React.FC = () => {
     return (
         <div className="bg-slate-900 min-h-screen text-slate-300">
             <Header pathname="/blog" />
-            <main className="pt-32 md:pt-40 pb-24 md:pb-32">
+            <main id="main-content" className="pt-32 md:pt-40 pb-24 md:pb-32">
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <div className="editorial-shell journal">
                     <p className="editorial-label">Cape May Web Design / Journal</p>

@@ -19,7 +19,7 @@ const PrivacyPolicy: React.FC = () => {
     return (
         <div className="bg-slate-900 min-h-screen text-slate-300 flex flex-col">
             <Header />
-            <main className="pt-32 md:pt-40 pb-16 md:pb-20 flex-grow">
+            <main id="main-content" className="pt-32 md:pt-40 pb-16 md:pb-20 flex-grow">
                 <div className="container mx-auto px-6">
                     <div 
                         className={`
