@@ -1247,3 +1247,4 @@ legend.sv-label { padding: 0; }
   .svf-microtrust { text-align: center; margin-inline: auto; }
   .footer-explore .footer-social-break { display: none; }
 }
+.sv-turnstile { min-height: 65px; }

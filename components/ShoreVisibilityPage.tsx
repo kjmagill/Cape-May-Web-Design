@@ -15,7 +15,8 @@ import { PAGE_SEO } from '../seo';
   editorial/studio classes and the coastal button. Copy: COPY_V2.md,
   layout: REDESIGN_SPEC.md (R1-R18). Each section borrows a different
   homepage composition; all overrides are scoped under .sv-root.
-  Not live yet: forms submit nowhere, nothing is sent or stored,
+  Not live yet: the form posts only when VITE_SHORE_FORM_ENDPOINT and
+  VITE_TURNSTILE_SITE_KEY are set (see workers/shore-visibility-form).
   and the example business and its data are made up and labeled.
 */
 
@@ -688,17 +689,83 @@ function Scanning({ go }: { go: (v: View) => void }) {
   );
 }
 
-function Gate({ go, entry, chip }: { go: (v: View, variant?: Variant) => void; entry: EntryState; chip: string }) {
+const FORM_ENDPOINT = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHORE_FORM_ENDPOINT ?? '';
+const TURNSTILE_SITE_KEY = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_TURNSTILE_SITE_KEY ?? '';
+const FORM_CONNECTED = Boolean(FORM_ENDPOINT && TURNSTILE_SITE_KEY);
+
+function Gate({ go, entry, chip, service }: { go: (v: View, variant?: Variant) => void; entry: EntryState; chip: string; service: string }) {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState('');
-  const submit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [failMessage, setFailMessage] = useState('');
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const tokenRef = useRef('');
+
+  useEffect(() => {
+    if (!FORM_CONNECTED || !turnstileRef.current) return;
+    const w = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => void; reset: () => void } };
+    const render = () => w.turnstile?.render(turnstileRef.current as HTMLElement, {
+      sitekey: TURNSTILE_SITE_KEY, theme: 'dark',
+      callback: (token: string) => { tokenRef.current = token; },
+      'expired-callback': () => { tokenRef.current = ''; },
+    });
+    if (w.turnstile) { render(); return; }
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = render;
+    document.head.appendChild(script);
+  }, []);
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError('That email address looks incomplete. It should look like name@yourbusiness.com.'); return; }
-    go('report', 'headline');
+    setError('');
+    if (!FORM_CONNECTED) { go('report', 'headline'); return; }
+    if (!tokenRef.current) { setStatus('failed'); setFailMessage('The spam check is still loading. Give it a second, then tap the button again.'); return; }
+    setStatus('sending');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          business: entry.business.trim(), town: entry.town.trim(),
+          website: entry.noWebsite ? '' : entry.website.trim(), noWebsite: entry.noWebsite,
+          businessType: chip, serviceTerm: service.trim(),
+          email: email.trim(), phone: phone.trim(), companyFax: honeypot,
+          turnstileToken: tokenRef.current,
+        }),
+      });
+      const body = await res.json().catch(() => ({})) as { ok?: boolean; error?: string };
+      if (res.ok && body.ok) setStatus('sent');
+      else { tokenRef.current = ''; (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset(); setStatus('failed'); setFailMessage(body.error || 'That did not go through. Please try again, or write to kj@capemaywebdesign.com.'); }
+    } catch {
+      tokenRef.current = ''; (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      setStatus('failed');
+      setFailMessage('That did not go through. Please check your connection and try again, or write to kj@capemaywebdesign.com.');
+    }
   };
+
+  if (status === 'sent') {
+    return (
+      <FlowShell view="gate" heading="Got it. Your report is on the way." subline="A real person at Cape May Web Design will check your business and email your report within 2 business days.">
+        <div className="sv-gate-summary" role="status">
+          <p><span>Business</span>{entry.business.trim()}</p>
+          <p><span>Sent to</span>{email.trim()}</p>
+        </div>
+        <p className="sv-note">We may follow up at most twice within 30 days. No newsletter, no spam, no selling your info. Your form answers are deleted 90 days after your report goes out. See our <a href="/privacy">privacy policy</a>.</p>
+        <div className="sv-actions">
+          <button type="button" className="coastal-button sv-cta" onClick={() => go('report', 'headline')}>See an example report while you wait <ArrowRightIcon className="w-4 h-4" /></button>
+        </div>
+      </FlowShell>
+    );
+  }
+
   return (
-    <FlowShell view="gate" heading="Where should we send your report?" subline="Not live yet, so nothing typed here is sent, saved, or shared. The next screen is an example report for a made-up business, not yours.">
+    <FlowShell view="gate" heading="Where should we send your report?" subline={FORM_CONNECTED
+      ? 'Your report lands by email within 2 business days. The next screen after this is an example report for a made-up business, not yours.'
+      : 'Not live yet, so nothing typed here is sent, saved, or shared. The next screen is an example report for a made-up business, not yours.'}>
       <form onSubmit={submit} noValidate className="sv-form">
         <div className="sv-gate-summary" aria-label="What you entered">
           <p className="sv-gate-head">Check these are right:</p>
@@ -712,9 +779,19 @@ function Gate({ go, entry, chip }: { go: (v: View, variant?: Variant) => void; e
         <Field id="sv-phone" label="Phone number (optional)" type="tel" autoComplete="tel" placeholder="Example: (609) 555-0100"
           helper="Only if you want us to call and go over the report with you. Leave it blank if you prefer email only."
           value={phone} onChange={e => setPhone(e.target.value)} />
-        <p className="sv-note sv-gate-privacy">Not live yet, so this page cannot spam you or sell your info. Nothing is sent, saved, or shared.</p>
+        <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+          <label htmlFor="sv-company-fax">Company fax</label>
+          <input id="sv-company-fax" name="companyFax" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
+        </div>
+        {FORM_CONNECTED && <div ref={turnstileRef} className="sv-turnstile" aria-label="Spam check" />}
+        <p className="sv-note sv-gate-privacy">{FORM_CONNECTED
+          ? <>We email your report and may follow up twice within 30 days. No newsletter, no spam, no selling your info. Your form answers are deleted 90 days after your report goes out. <a href="/privacy">Privacy policy</a>.</>
+          : 'Not live yet, so this page cannot spam you or sell your info. Nothing is sent, saved, or shared.'}</p>
+        {status === 'failed' && <p role="alert" className="sv-error">{failMessage}</p>}
         <div className="sv-actions">
-          <button type="submit" className="coastal-button sv-cta">Show me the example report <ArrowRightIcon className="w-4 h-4" /></button>
+          <button type="submit" className="coastal-button sv-cta" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending...' : FORM_CONNECTED ? 'Send my free report' : 'Show me the example report'} <ArrowRightIcon className="w-4 h-4" />
+          </button>
           <button type="button" className="sv-textlink" onClick={() => go('entry')}>Go back and fix these</button>
         </div>
       </form>
@@ -1128,7 +1205,7 @@ export default function ShoreVisibilityPage() {
           {view === 'entry' && <Entry go={go} form={entry} setForm={setEntry} />}
           {view === 'category' && <Category go={go} chip={chip} setChip={setChip} service={service} setService={setService} />}
           {view === 'scanning' && <Scanning go={go} />}
-          {view === 'gate' && <Gate go={go} entry={entry} chip={chip} />}
+          {view === 'gate' && <Gate go={go} entry={entry} chip={chip} service={service} />}
           {view === 'report' && <Report variant={variant} go={go} goPricing={goPricing} />}
         </div>
       </main>

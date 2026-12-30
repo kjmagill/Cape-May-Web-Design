@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "tsc",
     "preview": "vite preview",
-    "test:seo": "node --test scripts/seo.test.mjs"
+    "test:seo": "node --test scripts/seo.test.mjs",
+    "test:form": "node --test workers/shore-visibility-form/test/validate.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.0",

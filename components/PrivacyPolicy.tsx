@@ -95,12 +95,26 @@ const PrivacyPolicy: React.FC = () => {
                                 To exercise these rights, please email us directly at <a href="mailto:kj@capemaywebdesign.com" className="text-cyan-400 hover:underline">kj@capemaywebdesign.com</a>. We will process and respond to your request within a reasonable, standard timeframe in compliance with legal mandates.
                             </p>
 
-                            <h2 className="text-2xl font-bold text-white mt-8 mb-4">8. Changes to This Privacy Policy</h2>
+                            <h2 className="text-2xl font-bold text-white mt-8 mb-4">8. Shore Visibility Score</h2>
+                            <p>
+                                When you request a free Shore Visibility Score, we collect your business name, town, website if you have one, business type, an optional service term, your email address, and your phone number only if you ask us to call you.
+                            </p>
+                            <p>
+                                We use that information to prepare and email your report, to follow up at most twice within 30 days, and to handle corrections or questions about your report. We do not add you to a newsletter, sell your information, or share it for anyone else's marketing. Your phone number is used only if you asked for a call.
+                            </p>
+                            <p>
+                                Your form answers are deleted 90 days after your report is sent. We keep the report and the evidence behind it for 12 months for free reports and 24 months for paid plans, so corrections and rechecks compare like with like. You can ask us to delete your information sooner by emailing kj@capemaywebdesign.com, except for records we must keep for paid work.
+                            </p>
+                            <p>
+                                Form submissions are protected by Cloudflare Turnstile and processed through Cloudflare and Resend so your request reaches us and your report reaches you. Your report is based on public information about your business and nearby competitors, checked by a person. If something in it is wrong, reply to the report email and we will correct it free.
+                            </p>
+
+                            <h2 className="text-2xl font-bold text-white mt-8 mb-4">9. Changes to This Privacy Policy</h2>
                             <p>
                                 We reserves the right to update this Privacy Policy periodically to reflect legal modifications, business adjustments, or industry advancements. Any changes will be posted directly to this page with an updated "Last updated" date. We advise you to review this policy occasionally to stay informed.
                             </p>
 
-                            <h2 className="text-2xl font-bold text-white mt-8 mb-4">9. Contact Us</h2>
+                            <h2 className="text-2xl font-bold text-white mt-8 mb-4">10. Contact Us</h2>
                             <p>
                                 If you have any inquiries regarding this Privacy Policy or how your personal information is managed, please reach out to us at:
                             </p>

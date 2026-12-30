@@ -46,7 +46,24 @@ const TermsOfService: React.FC = () => {
                             These conditions are governed by and interpreted following the laws of the United States, and the use of the United Nations Convention of Contracts for the International Sale of Goods is expressly excluded.
                         </p>
 
-                        <h2 className="text-2xl font-bold text-white mt-8 mb-4">5. Contact Us</h2>
+                        <h2 className="text-2xl font-bold text-white mt-8 mb-4">5. Shore Visibility Score and Paid Plans</h2>
+                        <p className="mb-4 leading-relaxed">
+                            The free Shore Visibility Score is a point-in-time check of public information about your business and a sample of nearby competitors. It is not a ranking guarantee, and it does not promise calls, bookings, or revenue. Scores can change when your information changes, when competitors change, or when search results change. If we made an error, tell us and we will correct the report free.
+                        </p>
+                        <p className="mb-4 leading-relaxed">
+                            Paid plans, when offered, are described in writing before you pay, including price, scope, and what is not included. Founding rates, when offered, are limited to the first 10 businesses that start a paid monthly plan and stay locked for 12 months from the first monthly payment. A Fix Sprint on its own does not claim a founding spot.
+                        </p>
+                        <p className="mb-4 leading-relaxed">
+                            You can cancel a monthly plan with one email. Cancellation takes effect at the end of the paid period, with no cancel fee and no partial refund. You may pause a monthly plan for up to 3 months in any 12. No reports or updates are provided while paused, and a founding rate lock keeps running during a pause.
+                        </p>
+                        <p className="mb-4 leading-relaxed">
+                            Fix Sprint work covers the written checklist agreed before payment for one location. If an agreed fix is not completed, we refund the undone part. A recheck 30 days after the Sprint is included.
+                        </p>
+                        <p className="mb-4 leading-relaxed">
+                            We never need your password. When paid work needs access, you add Cape May Web Design as a manager or editor, or we work together on a guided screen-share. You can remove that access at any time. Reports and scores are prepared for the business that requested them. Example reports on this website use a made-up business and made-up numbers.
+                        </p>
+
+                        <h2 className="text-2xl font-bold text-white mt-8 mb-4">6. Contact Us</h2>
                         <p className="mb-4 leading-relaxed">
                             In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us.
                         </p>

@@ -261,3 +261,26 @@ test('skip link, main landmark, fail-safe media, no Top 3 phrasing', () => {
     }
   }
 });
+
+test('every public page has a Markdown mirror linked from llms.txt', async () => {
+  const llms = await readFile('dist/llms.txt', 'utf8');
+  const full = await readFile('dist/llms-full.txt', 'utf8');
+  assert.match(llms, /^# Cape May Web Design/);
+  for (const url of urls.filter(u => !u.endsWith('/shore-visibility'))) {
+    const route = new URL(url).pathname;
+    const markdownPath = route === '/' ? '/index.md' : `${route}.md`;
+    const markdown = await readFile(`dist${markdownPath}`, 'utf8');
+    assert.match(markdown, /^# /);
+    assert.ok(markdown.includes(`Canonical: ${url}`), markdownPath);
+    assert.ok(llms.includes(`${origin}${markdownPath}`), markdownPath);
+    assert.ok(full.includes(`Canonical: ${url}`), markdownPath);
+    const html = await readFile(route === '/' ? 'dist/index.html' : `dist${route}.html`, 'utf8');
+    assert.ok(html.includes(`rel="alternate" type="text/markdown" href="${origin}${markdownPath}"`), route);
+    assert.ok(html.includes(`rel="describedby" type="text/plain" href="${origin}/llms.txt"`), route);
+  }
+  // Shore Visibility is noindex and not live: no Markdown mirror, and no
+  // unapproved pricing in llms files, until KJ approves launch.
+  await assert.rejects(readFile('dist/shore-visibility.md', 'utf8'));
+  assert.ok(!full.includes('Canonical: https://www.capemaywebdesign.com/shore-visibility'), 'no shore mirror in llms-full');
+  assert.ok(!llms.includes('$247') && !full.includes('$247'), 'no unapproved pricing in llms files');
+});
